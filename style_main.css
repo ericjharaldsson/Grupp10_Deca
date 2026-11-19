@@ -3,25 +3,26 @@
 @import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&family=Orbitron:wght@400..900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
-.header{  
-    flex: none;
-    
-    padding: 25px; 
-    background-color: #2E6F40;
-    font-family: "Orbitron", sans-serif;
-    font-size: xx-large;
-    border-style: outset;
-    
-    align-items: center;
-
-    height: 100px;
-}
 
 .body{
     margin: 0px;
     height: 100dvh;
     display: flex;
     flex-direction: column;
+    
+    /*background-color:#C1D9C1;*/
+}
+.header{  
+    height: 100px;
+    padding: 25px; 
+    /*display: flex;*/
+    
+    background-color: #2E6F40;
+    border-style: outset;
+    
+    font-family: "Orbitron", sans-serif;
+    font-size: xx-large;
+    align-items: center;
 }
 html{
     margin: 0px;
@@ -29,7 +30,6 @@ html{
 h2{
     font-family: "Comfortaa", sans-serif;
 }
-
 .navmenu{
     display: grid;
     grid-template-columns: repeat(5, 1fr);
@@ -38,23 +38,26 @@ h2{
 		}
 }
 .navmenu > button{
-    
-    text-decoration: none;
     display: flex;
+    height: 50px;
+    padding: 10px;
+
     border-style: outset;
     border-color: white;
+    background-color: #2E6F40;
+
     color: white;
-    
     justify-content: center;
     align-items: center;
-    height: 50px;
-    background-color: #2E6F40;
-    padding: 10px;
+    text-decoration: none;
 }
 .maintext{
     margin-top: 2rem;
-    text-indent: 4em;
-    font-family: "Times new roman"
+    margin-left: 2em;
+    margin-right: 2em;
+
+    text-indent: 2em;
+    font-family: "Times new roman";
 }
 .iframemain{
     flex: 1;
