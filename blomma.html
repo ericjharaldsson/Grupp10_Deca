@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h1>Blomma</h1>
+
+    <svg width="300" height="500">
+    <g transform="translate(0, 0)">
+        <rect id="stem" width="10" height="10" x="145" y="400" rx="5" ry="5" fill="green" />
+        <g id="flower" transform="translate(150, 200)", visibility="hidden">
+            <g id="leefs">
+                <ellipse id="leef_6" 
+                    rx="4" ry="1" cx="0" cy="0" style="fill:lightgreen" 
+                    transform="rotate(0) translate(8 0)"/>
+                <ellipse id="leef_7" 
+                    rx="4" ry="1" cx="0" cy="0" style="fill:lightgreen" 
+                    transform="rotate(20) translate(8 0)"/>
+                <ellipse id="leef_8" 
+                    rx="4" ry="1" cx="0" cy="0" style="fill:lightgreen" 
+                    transform="rotate(40) translate(8 0)"/>
+                <ellipse id="leef_9" 
+                    rx="4" ry="1" cx="0" cy="0" style="fill:lightgreen" 
+                    transform="rotate(60) translate(8 0)"/>
+                <ellipse id="leef_10" 
+                    rx="4" ry="1" cx="0" cy="0" style="fill:lightgreen" 
+                    transform = "rotate(80) translate(8 0)"/>
+                <ellipse id="leef_11" 
+                    rx="4" ry="1" cx="0" cy="0" style="fill:lightgreen" 
+                    transform = "rotate(100) translate(8 0)"/>
+                <ellipse id="leef_12" 
+                    rx="4" ry="1" cx="0" cy="0" style="fill:lightgreen" 
+                    transform = "rotate(120) translate(8 0)"/>
+                <ellipse id="leef_13" 
+                    rx="4" ry="1" cx="0" cy="0" style="fill:lightgreen" 
+                    transform = "rotate(140) translate(8 0)"/>
+                <ellipse id="leef_14" 
+                    rx="4" ry="1" cx="0" cy="0" style="fill:lightgreen" 
+                    transform = "rotate(160) translate(8 0)"/>
+                <ellipse id="leef_15" 
+                    rx="4" ry="1" cx="0" cy="0" style="fill:lightgreen" 
+                    transform = "rotate(180) translate(8 0)"/>
+                <ellipse id="leef_16" 
+                    rx="4" ry="1" cx="0" cy="0" style="fill:lightgreen" 
+                    transform = "rotate(200) translate(8 0)"/>
+                <ellipse id="leef_17" 
+                    rx="4" ry="1" cx="0" cy="0" style="fill:lightgreen" 
+                    transform = "rotate(220) translate(8 0)"/>
+                <ellipse id="leef_18" 
+                    rx="4" ry="1" cx="0" cy="0" style="fill:lightgreen" 
+                    transform = "rotate(240) translate(8 0)"/>
+                <ellipse id="leef_19" 
+                    rx="4" ry="1" cx="0" cy="0" style="fill:lightgreen" 
+                    transform = "rotate(260) translate(8 0)"/>
+                <ellipse id="leef_1" 
+                    rx="4" ry="1" cx="0" cy="0" style="fill:lightgreen" 
+                    transform = "rotate(280) translate(8 0)"/>
+                <ellipse id="leef_2" 
+                    rx="4" ry="1" cx="0" cy="0" style="fill:lightgreen" 
+                    transform = "rotate(300) translate(8 0)"/>
+                <ellipse id="leef_3" 
+                    rx="4" ry="1" cx="0" cy="0" style="fill:lightgreen" 
+                    transform = "rotate(320) translate(8 0)"/>
+                <ellipse id="leef_4" 
+                    rx="4" ry="1" cx="0" cy="0" style="fill:lightgreen" 
+                    transform = "rotate(340) translate(8 0)"/>
+            </g>
+            <circle id="flower_base" cx="0" cy="0" r="10" fill="yellow" />
+            <g id="withered">
+            </g>
+        </g>
+        <rect width="160" height="100" x="70" y="400" rx="5" ry="5" fill="brown" /> 
+    </g>
+</svg>
+
+<input type="button" value="Rätt"  onclick="corect()" />
+<input type="button" value="Fel"  onclick="wrong()" />
+<p id="points">0</p>
+
+<script>
+
+var flower_base = document.getElementById("flower_base");
+var correctAnswers = 0;
+var answers = 0;
+var questions = 10;
+var stemFrame = NaN;
+var stemID = NaN;
+var flowerFrame = NaN;
+var flowerID = NaN;
+var stem = document.getElementById("stem")
+var flower = document.getElementById("flower")
+function animateStemGrow() {
+    const height = Number(stem.getAttribute("height"));
+    stem.setAttribute("height", height + 1);
+    stem.setAttribute("y", 410 - (height + 1));
+    flower.setAttribute(
+        "transform", "translate(150, " + (410 - (height + 1)).toString() + ")"
+    );
+    if (--stemFrame < 0) {
+        window.clearInterval(stemID);
+        stemID = false;
+    }
+}
+
+function animateStemWither() {
+    const height = Number(stem.getAttribute("height"));
+    stem.setAttribute("height", height - 1);
+    stem.setAttribute("y", 410 - (height - 1));
+    flower.setAttribute(
+        "transform", "translate(150, " + (410 - (height + 1)).toString() + ")"
+    );
+    if (--stemFrame < 0) {
+        window.clearInterval(stemID);
+        stemID = false;
+    }
+}
+
+function animateFlowerGrow() {
+    const leefs = document.getElementById("leefs").children;
+    const sample_leef = leefs[0];
+    const rx = sample_leef.getAttribute("rx");
+    const ry = sample_leef.getAttribute("ry");
+    for (const child of leefs) {
+        child.setAttribute("rx", rx * 1.05);
+        child.setAttribute("ry", ry * 1.05);
+        child.transform.baseVal.getItem(1).setTranslate(rx * 2.1 ,0);
+    }
+    r = Number(flower_base.getAttribute("r", "10"));
+    
+    flower_base.setAttribute("r", r + 1);
+    if (--flowerFrame < 0) {
+        window.clearInterval(flowerID);
+        flowerID = false;
+   }
+}
+
+
+function animateFlowerWither(leef) {
+    const withered = document.getElementById('withered')
+    withered.setAttribute("transform", "translate(0, " + flowerFrame.toString() + ")");
+    if (++flowerFrame > stem.getAttribute("height")) {
+        window.clearInterval(flowerID);
+        flowerID = false;
+        leef.setAttribute("visibility", "hidden")
+        withered.setAttribute("transform", "translate(0, 0)");
+    }
+}
+
+function corect() {
+    ++correctAnswers;
+    ++answers;
+    if (answers <= questions) {
+        let height = Number(stem.getAttribute("height"))
+        if (correctAnswers <= (questions/2) && !stemID) {
+            stemFrame = 300/questions
+            stemID = setInterval(animateStemGrow, 5);
+        }
+        else if (!stemID && !flowerID){
+            flower.setAttribute("visibility", "visible")
+            stemFrame = 10
+            stemID = setInterval(animateStemGrow, 5);
+            flowerFrame = questions
+            flowerID = setInterval(animateFlowerGrow, 5);
+        }
+        document.getElementById("points").innerText = answers;
+    }
+}
+function wrong() {
+    ++answers;
+    if (answers < questions) {
+        let height = Number(stem.getAttribute("height"))
+        if (correctAnswers <= (questions/2) && !stemID) {
+            stemFrame = 150/questions
+            stemID = setInterval(animateStemWither, 5);
+        }
+        else if (!flowerID){
+            const leefs = document.getElementById("leefs").children;
+            const sample_leef = leefs[0];
+            const random_leef = Math.floor(Math.random() * leefs.length);
+            var leef = leefs[random_leef];
+            leef.setAttribute("style", "fill:orange");
+            document.getElementById('withered').appendChild(leef);
+            flowerFrame = 0
+            flowerID = setInterval(animateFlowerWither, 5, leef);
+        }
+        document.getElementById("points").innerText = answers;
+    }
+}
+</script>
+
+</body>
+</html>
