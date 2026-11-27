@@ -12,10 +12,70 @@
         <div class="header">
             <h1>Title</h1>
         </div>
+
         <div class="navmenu">
-            <button onclick="LoadPage('pagedisplay', 'main.html')">main</button>
-            <button onclick="LoadPage('pagedisplay', 'testpage.html')">testpage</button>
+            <div class="subject">
+                <button onclick="LoadPage('pagedisplay', 'atervinning.html')">
+                    Återvinning
+                </button>
+
+                <div class="dropdown">
+                    <button onclick="LoadPage('pagedisplay', 'atervinning.html#vad')">
+                        Vad är återvinning?
+                    </button>
+
+                    <button onclick="LoadPage('pagedisplay', 'atervinning.html#historia')">
+                        Återvinningens historia
+                    </button>
+
+                    <button onclick="LoadPage('pagedisplay', 'atervinning.html#varfor')">
+                        Varför är återvinning viktigt?
+                    </button>
+
+                    <button onclick="LoadPage('pagedisplay', 'atervinning.html#hur')">
+                        Hur fungerar återvinning?
+                    </button>
+                </div>
+            </div>
+
+            <div class="subject">
+                <button onclick="LoadPage('pagedisplay', 'mat.html')">
+                    Mat
+                </button>
+
+                <div class="dropdown">
+                </div>
+            </div>
+
+            <div class="subject">
+                <button onclick="LoadPage('pagedisplay', 'krig.html')">
+                    Krig
+                </button>
+
+                <div class="dropdown">
+                </div>
+            </div>
+
+            <div class="subject">
+                <button onclick="LoadPage('pagedisplay', 'ekologisk_kontroll.html')">
+                    Ekologisk kontroll
+                </button>
+
+                <div class="dropdown">
+                </div>
+            </div>
+
+            <div class="subject">
+                <button onclick="LoadPage('pagedisplay', 'jamstallda_arbetsvillkor.html')">
+                    Jämställda arbetsvillkor
+                </button>
+
+                <div class="dropdown">
+                </div>
+            </div>
+
         </div>
+
         <iframe src="main.html" class="iframemain" id="pagedisplay"></iframe>
     </body>
 </html>

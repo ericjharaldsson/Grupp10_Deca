@@ -12,17 +12,21 @@
     
     /*background-color:#C1D9C1;*/
 }
-.header{  
+.header {
     height: 100px;
-    padding: 25px; 
-    /*display: flex;*/
-    
-    background-color: #2E6F40;
+    padding: 25px;
+    background-image: url("DSCF1910.jpg");
+    background-size: cover;
+    background-position: center 35%;
+    background-repeat: no-repeat;
     border-style: outset;
-    
     font-family: "Orbitron", sans-serif;
     font-size: xx-large;
     align-items: center;
+    display: flex;
+    justify-content: center;
+    color: #d8f8e1;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
 }
 html{
     margin: 0px;
@@ -30,26 +34,48 @@ html{
 h2{
     font-family: "Comfortaa", sans-serif;
 }
-.navmenu{
+.navmenu {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    a,button:hover{
-        background-color: #275e36;
-		}
 }
-.navmenu > button{
-    display: flex;
+.subject {
+    position: relative;
+}
+.subject > button {
+    width: 100%;
     height: 50px;
     padding: 10px;
-
-    border-style: outset;
-    border-color: white;
+    border: 1px outset white;
     background-color: #2E6F40;
-
     color: white;
-    justify-content: center;
-    align-items: center;
-    text-decoration: none;
+    cursor: pointer;
+}
+.subject > button:hover {
+    background-color: #275e36;
+}
+.dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+}
+.subject:hover .dropdown {
+    display: block;
+}
+.dropdown button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid white;
+    background-color: #2E6F40;
+    color: white;
+    text-align: left;
+    cursor: pointer;
+}
+.dropdown button:hover {
+    background-color: #275e36;
 }
 .maintext{
     margin-top: 2rem;
