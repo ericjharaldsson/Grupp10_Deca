@@ -38,6 +38,9 @@
        rx="24.182577"
        ry="5.1449137" />
   </g>
+  <g transform="translate(40,88)">
+  <g id="plant", transform="translate(0,20), scale(0.4,0.4)">
+  <g transform="translate(-40,-88)">
   <g
      id="stems"
      transform="translate(-62.848413,-86.422516)">
@@ -130,6 +133,25 @@
        transform="matrix(0.94963022,-0.31337269,0.21587536,0.97642093,0,0)"
        d="m 69.132109,123.14338 a 5.1571102,4.0269489 0 0 1 -5.157111,4.02695 5.1571102,4.0269489 0 0 1 -5.15711,-4.02695 5.1571102,4.0269489 0 0 1 5.15711,-4.02695 5.1571102,4.0269489 0 0 1 5.157111,4.02695 z" />
   </g>
+</g>
+</g>
+</g>
+  <g
+     id="pot_part"
+     style="display:inline"
+     transform="translate(-62.848413,-86.422516)">
+    <path
+       style="fill:#ffddc7;fill-opacity:0.984043;stroke-width:0.257354"
+       d="m 139.63143,188.72537 c 4.78989,21.26614 -1.32171,44.55316 -38.54745,43.68318 -34.414791,-0.80429 -41.49696,-20.58817 -37.040423,-33.50563 5.514512,-27.12064 17.570367,-27.72349 36.377953,-27.78669 19.02261,-0.064 32.86794,-1.54793 39.20992,26.60914 z" />
+
+       <ellipse
+       style="fill:#dba17b;fill-opacity:0.984043;stroke-width:0.411098"
+       id="soil"
+       cx="101.73631"
+       cy="171.19296"
+       rx="20.182577"
+       ry="3.1449137" />
+  </g>
 </svg>
 
 <input type="button" value="Rätt"  onclick="corect()" />
@@ -137,8 +159,14 @@
 <p id="points">0</p>
 
 <script>
+var plant = document.getElementById("plant")
+var startStemScale = 0.4;
+var startStemTransform = 20;
+var points = 0.0;
+
 
 var flower_base = document.getElementById("flower_base");
+
 var correctAnswers = 0;
 var answers = 0;
 var questions = 10;
@@ -148,14 +176,24 @@ var flowerFrame = NaN;
 var flowerID = NaN;
 var stem = document.getElementById("stem")
 var flower = document.getElementById("flower")
-function animateStemGrow() {
-    const height = Number(stem.getAttribute("height"));
-    stem.setAttribute("height", height + 1);
-    stem.setAttribute("y", 410 - (height + 1));
-    flower.setAttribute(
-        "transform", "translate(150, " + (410 - (height + 1)).toString() + ")"
-    );
-    if (--stemFrame < 0) {
+
+
+function animateStemGrow(end) {
+    points += 0.001
+    const s = startStemScale + (1-startStemScale)*points;
+    const t = startStemTransform +((startStemTransform -0)*points);
+
+    document.getElementById("points").innerText = t;
+    plant.setAttribute(
+        "transform", "translate(0, " + t.toString() + "), ("+ s.toString() + ", "+ ")"
+    )
+
+    //stem.setAttribute("height", height + 1);
+    //stem.setAttribute("y", 410 - (height + 1));
+    //flower.setAttribute(
+    //    "transform", "translate(150, " + (410 - (height + 1)).toString() + ")"
+    //);
+    if (points > end) {
         window.clearInterval(stemID);
         stemID = false;
     }
@@ -209,19 +247,18 @@ function corect() {
     ++correctAnswers;
     ++answers;
     if (answers <= questions) {
-        let height = Number(stem.getAttribute("height"))
-        if (correctAnswers <= (questions/3) && !stemID) {
-            stemFrame = 300/questions
-            stemID = setInterval(animateStemGrow, 5);
-        }
-        else if (!stemID && !flowerID){
-            flower.setAttribute("visibility", "visible")
-            stemFrame = 10
-            stemID = setInterval(animateStemGrow, 5);
-            flowerFrame = questions
-            flowerID = setInterval(animateFlowerGrow, 5);
-        }
-        document.getElementById("points").innerText = answers;
+        //let height = Number(stem.getAttribute("height"))
+        //if (correctAnswers <= (questions/3) && !stemID) {
+        //stemFrame = 300/questions
+        stemID = setInterval(animateStemGrow, 5, (points + 0.2));
+        //}
+        //else if (!stemID && !flowerID){
+        //    flower.setAttribute("visibility", "visible")
+        //    stemFrame = 10
+        //    stemID = setInterval(animateStemGrow, 5);
+        //    flowerFrame = questions
+        //    flowerID = setInterval(animateFlowerGrow, 5);
+        //}
     }
 }
 function wrong() {
