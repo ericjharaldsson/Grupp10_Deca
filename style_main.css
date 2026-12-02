@@ -92,3 +92,20 @@ h2{
     border:none;
     display: block;
 }
+.quizanswerbutton{
+    
+    padding: 10px;
+    border: 1px outset white;
+    background-color: #2E6F40;
+    color: white;
+    cursor: pointer;
+    display: grid;
+}
+.quizUIbutton{
+    
+    padding: 10px;
+    border: 1px outset white;
+    background-color: #2E6F40;
+    color: white;
+    cursor: pointer;
+}
