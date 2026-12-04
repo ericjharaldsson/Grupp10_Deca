@@ -3,24 +3,32 @@
 <html lang="sv">
 
 <html>
-    <head class="head">
-        <link rel="stylesheet" href="../style_main.css">
-        <script src="../scripts.js"></script>
-    </head>
 
-    <body class="body">
-        <div class="maintext">
-            <p>testpage</p>
-            <div id="quizgoeshere"></div>
-        </div>
+<head class="head">
+    <link rel="stylesheet" href="../style_main.css">
+    <script src="../scripts.js"></script>
+</head>
 
-    </body>
-    <script>
-        const testquiz = new quiz(
-        ["What is 2 + 2?", "Capital of Sweden?"],
-        [["3", "4", "5"], ["Oslo", "Stockholm", "Helsinki"]],
-        ["4","Stockholm"]
-        );
-        testquiz.generate();
-    </script>
+<body class="body">
+    <div class="maintext">
+        <p id="testp">testpage</p>
+        <div id="quizgoeshere"></div>
+    </div>
+
+</body>
+<script>
+    newquiz = listenForAData(
+        [['What is 2 + 2?', 'Capital of Sweden?'],
+        [['3', '4', '5'], ['Oslo', 'Stockholm', 'Helsinki']],
+        ['4', 'Stockholm',]])
+    
+        //const testquiz = new quiz(
+        //["What is 2 + 2?", "Capital of Sweden?"],
+        //[["3", "4", "5"], ["Oslo", "Stockholm", "Helsinki"]],
+        //["4","Stockholm"],
+        //"ecokontrol.html"
+        //);
+        //testquiz.generate();
+</script>
+
 </html>

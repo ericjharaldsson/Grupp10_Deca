@@ -1,22 +1,27 @@
-function LoadPage(element, newsource)
-{
-    document.getElementById(element).src = newsource;
-}
 
 class quiz
 {
-    constructor(questions, answerOptions, rightAnswers) 
+    constructor(questions, answerOptions, rightAnswers, pagename) 
     {
         this.questions = questions;
         this.answerOptions = answerOptions;
         this.rightAnswers = rightAnswers;
+        if((this.questions.length !== this.answerOptions.length || 
+            this.answerOptions.length !== this.rightAnswers.length)){
+            console.log("qustion data error", pagename);
+        }
         this.currentqustion = 0;
+        this.output = [location.pathname.split("/").pop(),[]]
+
         this.quizplacer = document.getElementById("quizgoeshere");
         this.qustionspace = this.createElements();
+        document.getElementById("testp").innerHTML = "test";
     }
     generate()
     {
-        console.log(this.currentqustion);
+        console.log("quiz created", Date.now());
+        console.log(this.currentqustion,this.output[0]);
+        console.log(this.output[1]);
         this.qustionspace.innerHTML = "";   
         const q = document.createElement("p");
         q.textContent = this.questions[this.currentqustion];
@@ -34,10 +39,16 @@ class quiz
     }
     answerHandler(answer)
     {
-        if (answer == this.rightAnswers[this.currentqustion])
-            console.log("right!");
-        else
-            console.log("wrong!");
+        if (answer == this.rightAnswers[this.currentqustion]){
+           // console.log("right!", this.currentqustion);
+            this.output[1][this.currentqustion] = 1;
+        }
+        else{
+           // console.log("wrong!", this.currentqustion);
+            this.output[1][this.currentqustion] = 0;
+        }
+        window.parent.postMessage(this.output,"*");
+
     }
     createElements()
     {   
@@ -63,4 +74,14 @@ class quiz
     }
     /*maybe send N of questions*/ 
     /*blomman får en delta +-1 i method call*/ 
+}
+
+function listenForAData(Qdata)
+{
+    let newquiz
+    window.addEventListener('message', (event) => {
+        newquiz = new quiz(Qdata[0],Qdata[1],Qdata[2], event.data);
+        newquiz.generate()
+        return newquiz
+    })
 }

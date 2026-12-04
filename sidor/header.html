@@ -73,9 +73,50 @@
                 <div class="dropdown">
                 </div>
             </div>
-
         </div>
-
+            <div id="completebar"></div>
+            <p id="testp">testpage</p>
         <iframe src="main.html" class="iframemain" id="pagedisplay"></iframe>
+        <div id="quizgoeshere"></div>
     </body>
+    <script>
+        
+        answerarchive = [];
+
+        function LoadPage(element, newsource)
+        {
+            document.getElementById(element).src = newsource;
+            quizcaller(newsource)
+        }
+        function quizcaller(pagename)
+        {
+            sendlist = answerarchive.find(f => f.includes(pagename))
+            frame = document.getElementById("pagedisplay");
+            frame.contentWindow.postMessage(sendlist,"*")
+        }
+
+        function progressbar(progress){
+            if(progress == -1){
+                console.log("progressbar error");
+                return
+            }
+            document.getElementById("completebar").style.width = progress + "%";
+        }
+        window.addEventListener('message', (event) => {
+            if(answerarchive.flat().includes(event.data[0])){
+                answerarchive[answerarchive.findIndex(f => f.includes(event.data[0]))] = event.data;
+                //console.log("incl");
+            }
+            else{
+                answerarchive.push(event.data)
+            }
+            
+            console.log(answerarchive.flat(2))
+            document.getElementById("testp").textContent = answerarchive;
+            temparr = answerarchive.flat(2).filter(f => f == 0 || f == 1);
+            progress = temparr.length ? temparr.filter(f => f == 1).length / temparr.length*100: -1;
+            console.log(progress);
+            progressbar(progress);
+            })
+    </script>
 </html>

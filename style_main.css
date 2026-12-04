@@ -109,3 +109,8 @@ h2{
     color: white;
     cursor: pointer;
 }
+#completebar{
+    width: 1%;
+    height: 30px;
+    background-color: #2E6F40;
+}
