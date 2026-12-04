@@ -31,8 +31,11 @@
 html{
     margin: 0px;
 }
-h2{
+h1, h2{
     font-family: "Comfortaa", sans-serif;
+}
+p {
+    font-family:Georgia, 'Times New Roman', Times, serif;
 }
 .navmenu {
     display: grid;
