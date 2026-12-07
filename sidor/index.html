@@ -4,8 +4,10 @@
 
 <html>
     <head class="head">
+        <meta charset="UTF-8">
         <link rel="stylesheet" href="../style_main.css">
         <script src="../scripts.js"></script>
+        <script src="../funfact.js"></script>
     </head>
 
     <body class="body">
@@ -123,6 +125,12 @@
             © 2026 InfoHållbar AB · support@infohallbar.se
         </div>
     </footer>
+
+    <div class="funfact">
+        <h3>Fun fact</h3>
+        <p id="funfacttext"></p>
+        <p class="funfactsource">Källa: <a id="funfactlink" target="_blank"></a></p>
+    </div>
     </body>
     <script>
         
@@ -134,6 +142,7 @@
                         ['4', 'Stockholm'],
                         ["Source: Basic Math", "Learn geography"],
                         "ecokontrol.html"]
+
         atervinning = [['Vad är skillnaden mellan återanvändning och återvinning?', 'Varför är återvinning viktigt för miljön?'],
                         [['Återanvändning är att använda en produkt igen, medan återvinning innebär att bearbeta materialet till nya produkter',
                         'Återanvändning är att slänga en produkt, medan återvinning innebär att laga den',
@@ -146,7 +155,15 @@
                         "Genom återvinning kan gamla material användas igen istället för att nya råvaror behöver utvinnas. Det bidrar till att spara jordens naturresurser och minska mängden avfall."],
                         "atervinning.html"]
        
-        allQuizes = [ecokontrol, atervinning] //ect
+        mat = [['Vad rekommenderar Livsmedelsverket för att bidra till en hälsosam och hållbar kost?','Hur många kilo livsmedelsavfall per person uppstod i Sverige under 2024?'],
+               [['Äta minst 500 gram frukt, grönsaker och bär om dagen.', 'Äta minst 500 gram rött kött i veckan', 'Undvika baljväxter helt.'], 
+               ['45 kg', '60 kg', '84 kg', '100 kg']],
+               ['Äta minst 500 gram frukt, grönsaker och bär om dagen.', '84 kg'],
+               ["Livsmedelsverket rekommenderar att vi äter mycket frukt, grönsaker och bär eftersom de innehåller viktiga näringsämnen och bidrar till en hälsosam kost. Att äta mer växtbaserad mat kan också minska matens miljöpåverkan.", 
+                "Under 2024 uppstod totalt 84 kg livsmedelsavfall per person i Sverige i butiks- och konsumentledet. Det visar att stora mängder livsmedel slängs och att det finns behov av att minska avfallet."],
+                "mat.html"]
+                
+        allQuizes = [ecokontrol, atervinning, mat] //ect
         for(quiz of allQuizes){
             answerarchive[0] = quiz[4];
             //answerarchive[1] = Array().fill(0,0,quiz[0].length);
@@ -157,6 +174,7 @@
         console.log("answerarchive",answerarchive);
         
         const iframe = document.getElementById('pagedisplay');
+        iframe.addEventListener('load', showFunFact); // nytt fun fact varje gång en sida laddas i iframen
 
 
         window.addEventListener('message', (event) => {
