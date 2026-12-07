@@ -4,8 +4,10 @@
 
 <html>
     <head class="head">
+        <meta charset="UTF-8">
         <link rel="stylesheet" href="../style_main.css">
         <script src="../scripts.js"></script>
+        <script src="../funfact.js"></script>
     </head>
 
     <body class="body">
@@ -123,6 +125,12 @@
             © 2026 InfoHållbar AB · support@infohallbar.se
         </div>
     </footer>
+
+    <div class="funfact">
+        <h3>Fun fact</h3>
+        <p id="funfacttext"></p>
+        <p class="funfactsource">Källa: <a id="funfactlink" target="_blank"></a></p>
+    </div>
     </body>
     <script>
         
@@ -157,6 +165,7 @@
         console.log("answerarchive",answerarchive);
         
         const iframe = document.getElementById('pagedisplay');
+        iframe.addEventListener('load', showFunFact); // nytt fun fact varje gång en sida laddas i iframen
 
 
         window.addEventListener('message', (event) => {
