@@ -134,8 +134,19 @@
                         ['4', 'Stockholm'],
                         ["Source: Basic Math", "Learn geography"],
                         "ecokontrol.html"]
-
-        allQuizes = [ecokontrol] //ect
+        atervinning = [['Vad är skillnaden mellan återanvändning och återvinning?', 'Varför är återvinning viktigt för miljön?'],
+                        [['Återanvändning är att använda en produkt igen, medan återvinning innebär att bearbeta materialet till nya produkter',
+                        'Återanvändning är att slänga en produkt, medan återvinning innebär att laga den',
+                        'Återanvändning och återvinning betyder exakt samma sak'], 
+                        ['Det minskar miljöpåverkan genom att fler produkter kan tillverkas utan källsortering', 'Det minskar behovet av nya råvaror, sparar naturresurser och minskar mängden avfall',
+                        'Det gör att produkter kan brytas ner snabbare i naturen']],
+                        ['Återanvändning är att använda en produkt igen, medan återvinning innebär att bearbeta materialet till nya produkter', 
+                        'Det minskar behovet av nya råvaror, sparar naturresurser och minskar mängden avfall'],
+                        ["Återanvändning innebär att en befintlig produkt används igen utan att bearbetas. Vid återvinning bearbetas materialet från en gammal produkt för att skapa nya produkter.",
+                        "Genom återvinning kan gamla material användas igen istället för att nya råvaror behöver utvinnas. Det bidrar till att spara jordens naturresurser och minska mängden avfall."],
+                        "atervinning.html"]
+       
+        allQuizes = [ecokontrol, atervinning] //ect
         for(quiz of allQuizes){
             answerarchive[0] = quiz[4];
             //answerarchive[1] = Array().fill(0,0,quiz[0].length);
