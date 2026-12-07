@@ -194,3 +194,52 @@ p {
 .qustionspace{
     display: flex;
 }
+
+
+.funfact{
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 300px;
+    padding: 12px 16px;
+    background-color: #ffffff;
+    border: 2px solid #2E6F40;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    text-indent: 0;
+    z-index: 20;
+}
+.funfact h3{
+    margin: 0 0 8px 0;
+    text-align: center;
+    font-family: "Comfortaa", sans-serif;
+    font-size: 1.4em;
+    color: #2E6F40;
+}
+.funfact p{
+    margin: 0 0 8px 0;
+    text-indent: 0;
+    text-align: center;
+    font-size: 0.9em;
+}
+.funfact .funfactsource{
+    margin: 0;
+    font-family: "DM Sans", sans-serif;
+    font-size: 0.75em;
+}
+.funfactsource a{
+    color: #2E6F40;
+}
+.maintext{
+    margin-right: 360px;
+}
+@media (max-width: 700px){
+    .funfact{
+        position: static;
+        width: auto;
+        margin: 20px;
+    }
+    .maintext{
+        margin-right: 2em;
+    }
+}
