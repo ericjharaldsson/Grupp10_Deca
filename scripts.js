@@ -63,10 +63,24 @@ class quiz
         butonspace.style.flex = "1";
         butonspace.style.border = "outset";
         const qustionExpspace = document.createElement("div");
-        qustionExpspace.style.flex = "2";
+        qustionExpspace.style.flex = "1";
         qustionExpspace.style.alignContent = "center"
         qustionExpspace.style.border = "outset";
-        row.append(butonspace, qustionExpspace);
+
+        const flowerdiv = document.createElement("div");
+        flowerdiv.style.flex = "1";
+        flowerdiv.style.alignContent = "center"
+        flowerdiv.style.border = "outset";
+
+        const flower = document.createElement("iframe");
+
+        flower.src = "../blomma.svg";
+        flowerdiv.appendChild(flower);
+
+
+        flowerdiv.appendChild(flower);
+    
+        row.append(butonspace, qustionExpspace, flowerdiv);
         this.qustionspace.appendChild(row);
 
         document.getElementById("qustionspace").height;
@@ -103,13 +117,13 @@ class quiz
         if (answer == this.rightAnswers[this.currentqustion]){
            // console.log("right!", this.currentqustion);
             this.output[1][this.currentqustion] = 1;
-            corect();
+            //corect();
         }   
 
         else{
            // console.log("wrong!", this.currentqustion);
             this.output[1][this.currentqustion] = 0;
-            wrong()
+            //wrong()
         }
         this.graficsHandler(answer);
         this.resultMessanger();
