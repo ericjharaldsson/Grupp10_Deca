@@ -41,7 +41,7 @@ class quiz
             }
         })
         this.quizplacer = document.getElementById("quizgoeshere");
-        document.getElementById("testp").innerHTML = "test";
+        //document.getElementById("testp").innerHTML = "test";
         console.log("quiz setup complete")
     }
     generate()
