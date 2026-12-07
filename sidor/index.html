@@ -70,6 +70,21 @@
                 </button>
 
                 <div class="dropdown">
+                    <button onclick="LoadPage('pagedisplay', 'krig.html#natur')">
+                        När bomberna faller, faller mer än byggnader
+                    </button>
+
+                    <button onclick="LoadPage('pagedisplay', 'krig.html#utslapp')">
+                        Ett osynligt utsläpp
+                    </button>
+
+                    <button onclick="LoadPage('pagedisplay', 'krig.html#flykt')">
+                        Människor på flykt
+                    </button>
+
+                    <button onclick="LoadPage('pagedisplay', 'krig.html#fred')">
+                        Fred som en del av lösningen
+                    </button>
                 </div>
             </div>
 
@@ -163,7 +178,15 @@
                 "Under 2024 uppstod totalt 84 kg livsmedelsavfall per person i Sverige i butiks- och konsumentledet. Det visar att stora mängder livsmedel slängs och att det finns behov av att minska avfallet."],
                 "mat.html"]
                 
-        allQuizes = [ecokontrol, atervinning, mat] //ect
+        krig = [['Varför fortsätter ett krig att påverka klimatet även efter att det har tagit slut?', 'Vilket av FN:s globala mål handlar om fredliga och inkluderande samhällen?'],
+                [['Förstörda hus, broar och skolor måste byggas upp igen, ofta med betong och stål som ger stora utsläpp', 'Stridsvagnar fortsätter att köras även efter att kriget är slut', 'Ett krig påverkar inte klimatet efter att det har tagit slut'],
+                ['Mål 2', 'Mål 12', 'Mål 16']],
+                ['Förstörda hus, broar och skolor måste byggas upp igen, ofta med betong och stål som ger stora utsläpp', 'Mål 16'],
+                ["När kriget är över måste allt som förstörts byggas upp igen. Betong och stål ger i sig stora utsläpp, så kriget fortsätter att påverka klimatet långt efter att det sista skottet har avlossats.",
+                 "Mål 16 handlar om fredliga och inkluderande samhällen, eftersom en hållbar framtid inte går att bygga mitt i ett krig."],
+                "krig.html"]
+
+        allQuizes = [ecokontrol, atervinning, mat, krig] //ect
         for(quiz of allQuizes){
             answerarchive[0] = quiz[4];
             //answerarchive[1] = Array().fill(0,0,quiz[0].length);
