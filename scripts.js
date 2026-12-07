@@ -63,10 +63,26 @@ class quiz
         butonspace.style.flex = "1";
         butonspace.style.border = "outset";
         const qustionExpspace = document.createElement("div");
-        qustionExpspace.style.flex = "2";
+        qustionExpspace.style.flex = "1";
         qustionExpspace.style.alignContent = "center"
         qustionExpspace.style.border = "outset";
-        row.append(butonspace, qustionExpspace);
+
+        const flowerdiv = document.createElement("div");
+        flowerdiv.style.flex = "1";
+        flowerdiv.style.alignContent = "center"
+        flowerdiv.style.border = "outset";
+
+        const flower = document.createElement("iframe");
+        flower.id = "flowerframe"
+        flower.style.height = '146.7966mm';
+        flower.style.width = '78.194328mm';
+        flower.src = "../blomma.svg";
+        flowerdiv.appendChild(flower);
+
+
+        flowerdiv.appendChild(flower);
+    
+        row.append(butonspace, qustionExpspace, flowerdiv);
         this.qustionspace.appendChild(row);
 
         document.getElementById("qustionspace").height;
@@ -103,11 +119,13 @@ class quiz
         if (answer == this.rightAnswers[this.currentqustion]){
            // console.log("right!", this.currentqustion);
             this.output[1][this.currentqustion] = 1;
+            corect();
         }   
 
         else{
            // console.log("wrong!", this.currentqustion);
             this.output[1][this.currentqustion] = 0;
+            wrong()
         }
         this.graficsHandler(answer);
         this.resultMessanger();
@@ -214,3 +232,95 @@ function fileopenreplace(){
     window.location.replace('index.html');
   }
 }
+
+
+    
+     startStemScale = 0.4;
+     startStemTransform = 20;
+     points = 0.0;
+     answers = 0;
+     questions = 10;
+     stemID = NaN;
+
+function flowerINIT(){
+}
+
+
+function animateGrow(end) {
+    
+    
+    const flowerframe = document.getElementById('flowerframe');
+    plant = flowerframe.contentWindow.getElementById("plant");
+    petals_small = flowerframe.contentWindow.getElementById("petals_small").children;
+    petals_big = flowerframe.contentWindow.getElementById("petals_big").children;
+   points += 0.001
+   const s = startStemScale + (1-startStemScale)*points;
+   const t = startStemTransform -((startStemTransform)*points);
+   plant.setAttribute(
+      "transform", 
+      "translate(0, " + t.toString() + "), scale("+ s.toString() + ", " + s.toString() + ")"
+   );
+
+   if (points > 0.5) {
+      document.getElementById("leaves").setAttribute("visibility", "visible");
+      document.getElementById("leaf_big_bottom").transform.baseVal.getItem(1).setScale(points*2-1, points*2-1);
+      document.getElementById("leaf_small").transform.baseVal.getItem(1).setScale(points*2-1, points*2-1);
+      document.getElementById("leaf_big_top").transform.baseVal.getItem(1).setScale(points*2-1, points*2-1);
+   };
+   if (points > 0.67) {
+      document.getElementById("flowers").setAttribute("visibility", "visible");
+      document.getElementById("bud_big").transform.baseVal.getItem(1).setScale(points*3-2, points*3-2);
+      document.getElementById("bud_small").transform.baseVal.getItem(1).setScale(points*3-2, points*3-2);
+      for (const petal of petals_small) {
+         petal.transform.baseVal.getItem(1).setScale(points*3-2, points*3-2);
+      }
+      for (const petal of petals_big) {
+         petal.transform.baseVal.getItem(1).setScale(points*3-2, points*3-2);
+      }
+   }
+   if (points > end) {
+      window.clearInterval(stemID);
+      stemID = false;
+   };
+}
+
+
+function animateWither(end) {
+   points -= 0.001
+   const s = startStemScale + (1-startStemScale)*points;
+   const t = startStemTransform -((startStemTransform)*points);
+   plant.setAttribute(
+      "transform", 
+      "translate(0, " + t.toString() + "), scale("+ s.toString() + ", " + s.toString() + ")"
+   );
+    
+   if (points < end) {
+      window.clearInterval(stemID);
+      stemID = false;
+   };
+}
+
+function corect() {
+    console.log("right!", this.currentqustion);
+    ++answers;
+    if (answers <= questions) {
+        stemID = setInterval(animateGrow, 5, (points + 1/questions));
+    }
+}
+function wrong() {
+    console.log("wrong!", this.currentqustion);
+   ++answers;
+   if (answers <= questions) {
+      stemID = setInterval(animateWither, 5, (points - 0.2/questions));
+   }
+   if (points > 0.5) {
+      if (Math.random() > 0.5) {
+         dropLeaf(document.getElementById("leaf_big_bottom"))
+      } else if (Math.random() > 0.5) {
+         dropLeaf(document.getElementById("leaf_small"))
+      } else if (Math.random() > 0.5) {
+         dropLeaf(document.getElementById("leaf_big_top"))
+      };
+   }
+}
+
