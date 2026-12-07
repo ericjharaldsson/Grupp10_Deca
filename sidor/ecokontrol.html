@@ -7,28 +7,40 @@
 <head class="head">
     <link rel="stylesheet" href="../style_main.css">
     <script src="../scripts.js"></script>
+    <meta charset="UTF-8">
 </head>
 
 <body class="body">
     <div class="maintext">
-        <p id="testp">testpage</p>
+        <h1>Ekologisk kontroll</h1>
+        <p>Ekologisk kontroll innebär att människan styr och skyddar ekologin. Det handlar dels om att reglera mänsklig påverkan på naturen, till exempel från fabriker och kemikalieutsläpp, dels om att vid behov ingripa i naturliga processer för att hålla naturen i balans.</p>
+        
+        <h2>Ekosystem</h2>
+        <p>Ett ekosystem är känsligt för förändringar. Ibland börjar en eller flera arter föröka sig så kraftigt att miljön inte längre klarar av dem. Orsaken är ofta mänsklig aktivitet, till exempel när invasiva arter förs in i nya områden eller när naturliga rovdjur försvinner. Ibland beror det på helt naturliga orsaker. I båda fallen kan människan behöva ingripa med små, väl avvägda åtgärder, som reglerad jakt eller skydd av hotade arter, för att återställa balansen innan skadorna blir permanenta.</p>
+        <h2>Industri</h2>
+        <p>Industrin är kanske den viktigaste delen av ämnet. Industriell verksamhet kan släppa ut kemikalier som inte förekommer i naturen och som därför kan få oväntade effekter på både djur och människor. Kemiska läckor kan orsaka mutationer hos djur, och i vissa fall, i områden nära dåligt reglerade industrier har man sett ökad förekomst av cancer hos människor. Därför behövs tydliga regler, kontroller och krav på rening för att förebygga skador i stället för att försöka reparera dem i efterhand.</p>
+        <h2>Föroreningar </h2>
+        <p>Föroreningar kommer i många former, och tre av de mest betydande är vatten, eviga kemikalier och gödningsmedel. Förorenat vatten drabbar hela näringskedjan, från växtplankton och fiskar till de människor som dricker vattnet eller äter fisken. Utsläpp från industrier och avlopp kan göra vattendrag obrukbara för både djur och människor. Eviga kemikalier, som PFAS, bryts i det närmaste inte ner. De ansamlas i naturen och i våra kroppar och är svåra och dyra att avlägsna, vilket gör att de kan orsaka skador under mycket lång tid. Gödningsmedel är nödvändiga för jordbruket, men överskott rinner ut i sjöar och hav och orsakar övergödning. Det leder till algblomning och syrebrist, så att livet i vattnet dör.</p>
+        <h2>Mål</h2>
+        <p>Ren luft och ren natur förbättrar människors livskvalitet, både fysiskt och psykiskt. Färre föroreningar ger bättre hälsa och färre sjukdomar, och en ostörd natur ger ro, återhämtning och glädje. Livet blir helt enkelt bättre när man kan ta en promenad genom en ren skog. Ekologisk kontroll skyddar därför inte bara naturen utan även oss själva och kommande generationer.</p>
         <div id="quizgoeshere"></div>
     </div>
+    <main-footer></main-footer>
 
 </body>
 <script>
-    newquiz = listenForAData(
-        [['What is 2 + 2?', 'Capital of Sweden?'],
-        [['3', '4', '5'], ['Oslo', 'Stockholm', 'Helsinki']],
-        ['4', 'Stockholm',]])
+    fileopenreplace()
+    customElements.define('main-footer', Footer);
+
+    const pagequiz = new quiz()
     
         //const testquiz = new quiz(
         //["What is 2 + 2?", "Capital of Sweden?"],
         //[["3", "4", "5"], ["Oslo", "Stockholm", "Helsinki"]],
-        //["4","Stockholm"],
-        //"ecokontrol.html"
+        //["4","Stockholm"],["Source: Basic Math", "Learn geography"]
         //);
-        //testquiz.generate();
+        //testquiz.generate(); 
+        //<p id="testp">testpage</p>
 </script>
 
 </html>

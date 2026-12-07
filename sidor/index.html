@@ -100,27 +100,72 @@
                 </div>
             </div>
         </div>
-            <div id="completebar"></div>
+        
+        <div id="completebar"></div>
         <iframe src="main.html" class="iframemain" id="pagedisplay"></iframe>
+        
         <div id="quizgoeshere"></div>
     </body>
     <script>
         
         answerarchive = [];
+        pastAlog = [];
+        totalQlength = 0
+        ecokontrol =   [['What is 2 + 2?', 'Capital of Sweden?'],
+                        [['3', '4', '5'], ['Oslo', 'Stockholm', 'Helsinki']],
+                        ['4', 'Stockholm'],
+                        ["Source: Basic Math", "Learn geography"],
+                        "ecokontrol.html"]
 
-        function LoadPage(element, newsource)
-        {
-            document.getElementById(element).src = newsource;
-            quizcaller(newsource)
+        allQuizes = [ecokontrol] //ect
+        for(quiz of allQuizes){
+            answerarchive[0] = quiz[4];
+            //answerarchive[1] = Array().fill(0,0,quiz[0].length);
+            totalQlength += quiz[0].length;
         }
-        function quizcaller(pagename)
-        {
-            sendlist = answerarchive.find(f => f.includes(pagename))
-            frame = document.getElementById("pagedisplay");
-            frame.contentWindow.postMessage(sendlist,"*")
+        progressbar()
+        console.log("total amount of qustions:", totalQlength);
+        console.log("answerarchive",answerarchive);
+        
+        const iframe = document.getElementById('pagedisplay');
+
+
+        window.addEventListener('message', (event) => {
+                if(event.data.type == "quizdatarequest"){
+                    console.log("quiz data request recieved");
+                    iframe.contentWindow.postMessage({type: "quizdata", data: quizsetup(event.data.data)},"*")
+                    memorysetup(event.data.data)
+                }
+                else{
+                    return
+                }
+            })
+
+        function quizsetup(destination){
+
+            console.log("quizsetup activated");
+            console.log(destination);
+            
+            return allQuizes.find(f => f.includes(destination))
+        }
+        function memorysetup(destination){
+            console.log("answerarchive",answerarchive);
+            answer = answerarchive.find(f => f.includes(destination))
+            console.log(Array.isArray(answer));
+            if(Array.isArray(answer)){
+            iframe.contentWindow.postMessage({type: "quizmemory", data: [answer,pastAlog]},"*")}
         }
 
-        function progressbar(progress){
+        function progressbar(){
+            
+            answerarray = answerarchive.flat(2).filter(f => f == 0 || f == 1);
+            progressbarstep = totalQlength;
+
+            console.log("progressbar log", answerarchive);
+            console.log("progressbar log", answerarray);
+            progress = answerarray.length ? answerarray.filter(f => f == 1).length / totalQlength*100: -1;
+            console.log(progress);
+
             if(progress == -1){
                 console.log("progressbar error");
                 return
@@ -128,20 +173,24 @@
             document.getElementById("completebar").style.width = progress + "%";
         }
         window.addEventListener('message', (event) => {
-            if(answerarchive.flat().includes(event.data[0])){
-                answerarchive[answerarchive.findIndex(f => f.includes(event.data[0]))] = event.data;
+            console.log(event.data.data)
+            if(event.data.type !== "results"){return}
+            if(answerarchive.flat().includes(event.data.data[0][0])){
+                answerarchive[answerarchive.findIndex(f => f.includes(event.data.data[0][0]))] = event.data.data[0];
+                pastAlog = event.data.data[1];
                 //console.log("incl");
+                progressbar();
             }
             else{
-                answerarchive.push(event.data)
+                answerarchive.push(event.data.data)
             }
             
-            console.log(answerarchive.flat(2))
-            document.getElementById("testp").textContent = answerarchive;
-            temparr = answerarchive.flat(2).filter(f => f == 0 || f == 1);
-            progress = temparr.length ? temparr.filter(f => f == 1).length / temparr.length*100: -1;
-            console.log(progress);
-            progressbar(progress);
+            //document.getElementById("testp").textContent = answerarchive;
             })
+            
+            
+
+            customElements.define('main-footer', Footer);
+
     </script>
 </html>
