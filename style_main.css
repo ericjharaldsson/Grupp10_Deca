@@ -91,22 +91,34 @@ p {
 .iframemain{
     flex: 1;
     width: 100%;
-    height: 100%;
     border:none;
-    display: block;
+}
+.sidfot{
+    background-color: #2E6F40;
+    margin:0;
+    padding: 10px;
+    box-sizing: border-box;
+    border-style: outset;
+    color: white;
 }
 .quizanswerbutton{
-    
     padding: 10px;
+    justify-content: center;
+    
+    align-items: center;
+    min-height: 30px;
     border: 1px outset white;
     background-color: #2E6F40;
     color: white;
     cursor: pointer;
+    
+    
     display: grid;
 }
 .quizUIbutton{
     
     padding: 10px;
+    margin: 10px;
     border: 1px outset white;
     background-color: #2E6F40;
     color: white;
@@ -173,4 +185,12 @@ p {
 .iframemain{
     flex: none;
     height: calc(100dvh - 200px);
+}
+.answerButtonDiv{
+    margin-top: 4px;
+    padding: 10px;
+    margin-top: 4px
+}
+.qustionspace{
+    display: flex;
 }
