@@ -118,13 +118,13 @@ class quiz
         if (answer == this.rightAnswers[this.currentqustion]){
            // console.log("right!", this.currentqustion);
             this.output[1][this.currentqustion] = 1;
-            //corect();
+            corect();
         }   
 
         else{
            // console.log("wrong!", this.currentqustion);
             this.output[1][this.currentqustion] = 0;
-            //wrong()
+            wrong()
         }
         this.graficsHandler(answer);
         this.resultMessanger();
@@ -231,18 +231,26 @@ function fileopenreplace(){
     window.location.replace('index.html');
   }
 }
-var plant = document.getElementById("plant")
-var startStemScale = 0.4;
-var startStemTransform = 20;
-var points = 0.0;
-var answers = 0;
-var questions = 10;
-var stemID = NaN;
-const petals_small = document.getElementById("petals_small").children;
-const petals_big = document.getElementById("petals_big").children;
+
+
+    
+     startStemScale = 0.4;
+     startStemTransform = 20;
+     points = 0.0;
+     answers = 0;
+     questions = 10;
+     stemID = NaN;
+
+function flowerINIT(){
+}
 
 
 function animateGrow(end) {
+    
+    
+    plant = iframe.contentWindow.getElementById("plant");
+    petals_small = iframe.contentWindow.getElementById("petals_small").children;
+    petals_big = iframe.contentWindow.getElementById("petals_big").children;
    points += 0.001
    const s = startStemScale + (1-startStemScale)*points;
    const t = startStemTransform -((startStemTransform)*points);
