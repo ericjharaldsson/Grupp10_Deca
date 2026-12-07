@@ -149,6 +149,7 @@ p {
     align-items: center;
     gap: 16px;
     padding: 20px 40px;
+    padding-right: 400px;
 }
 .logo {
     font-weight: bold;
