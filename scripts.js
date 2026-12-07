@@ -73,6 +73,7 @@ class quiz
         flowerdiv.style.border = "outset";
 
         const flower = document.createElement("iframe");
+        flower.id = "flowerframe"
         flower.style.height = '146.7966mm';
         flower.style.width = '78.194328mm';
         flower.src = "../blomma.svg";
@@ -248,9 +249,10 @@ function flowerINIT(){
 function animateGrow(end) {
     
     
-    plant = iframe.contentWindow.getElementById("plant");
-    petals_small = iframe.contentWindow.getElementById("petals_small").children;
-    petals_big = iframe.contentWindow.getElementById("petals_big").children;
+    const flowerframe = document.getElementById('flowerframe');
+    plant = flowerframe.contentWindow.getElementById("plant");
+    petals_small = flowerframe.contentWindow.getElementById("petals_small").children;
+    petals_big = flowerframe.contentWindow.getElementById("petals_big").children;
    points += 0.001
    const s = startStemScale + (1-startStemScale)*points;
    const t = startStemTransform -((startStemTransform)*points);
@@ -321,3 +323,6 @@ function wrong() {
       };
    }
 }
+
+
+/*
