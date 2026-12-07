@@ -117,3 +117,60 @@ p {
     height: 30px;
     background-color: #2E6F40;
 }
+/*sidfot*/
+.sidfot {
+    background-color: #2E6F40;
+    border-top: 2px solid #2E6F40;
+    width: 100%;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    font-family:'Raleway';
+    color: #e0e0e0;
+}
+.sidfot a {
+    color: #e0e0e0;
+    text-decoration: none;
+}
+.contents {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 40px;
+}
+.logo {
+    font-weight: bold;
+    font-size: 18px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.subjects {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px 24px;
+}
+.subjects a {
+    font-weight: normal;
+    font-size: 15px;
+}
+.subjects a:hover {
+    text-decoration: underline;
+}
+.company {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 25px;
+    font-size: 15px;
+    text-align: center;
+}
+.body {
+    height: auto;
+    min-height: 100dvh;
+}
+.iframemain{
+    flex: none;
+    height: calc(100dvh - 200px);
+}
