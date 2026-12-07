@@ -134,8 +134,15 @@
                         ['4', 'Stockholm'],
                         ["Source: Basic Math", "Learn geography"],
                         "ecokontrol.html"]
+        mat = [['Vad rekommenderar Livsmedelsverket för att bidra till en hälsosam och hållbar kost?','Hur många kilo livsmedelsavfall per person uppstod i Sverige under 2024?'],
+               [['Äta minst 500 gram frukt, grönsaker och bär om dagen.', 'Äta minst 500 gram rött kött i veckan', 'Undvika baljväxter helt.'], 
+               ['45 kg', '60 kg', '84 kg', '100 kg']],
+               [['Äta minst 500 gram frukt, grönsaker och bär om dagen.', '84 kg']],
+               ["Livsmedelsverket rekommenderar att vi äter mycket frukt, grönsaker och bär eftersom de innehåller viktiga näringsämnen och bidrar till en hälsosam kost. Att äta mer växtbaserad mat kan också minska matens miljöpåverkan.", 
+                "Under 2024 uppstod totalt 84 kg livsmedelsavfall per person i Sverige i butiks- och konsumentledet. Det visar att stora mängder livsmedel slängs och att det finns behov av att minska avfallet."],
+                "mat.html"]
 
-        allQuizes = [ecokontrol] //ect
+        allQuizes = [ecokontrol, mat] //ect
         for(quiz of allQuizes){
             answerarchive[0] = quiz[4];
             //answerarchive[1] = Array().fill(0,0,quiz[0].length);
