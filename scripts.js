@@ -103,11 +103,13 @@ class quiz
         if (answer == this.rightAnswers[this.currentqustion]){
            // console.log("right!", this.currentqustion);
             this.output[1][this.currentqustion] = 1;
+            corect();
         }   
 
         else{
            // console.log("wrong!", this.currentqustion);
             this.output[1][this.currentqustion] = 0;
+            wrong()
         }
         this.graficsHandler(answer);
         this.resultMessanger();
@@ -274,12 +276,14 @@ function animateWither(end) {
 }
 
 function corect() {
+    console.log("right!", this.currentqustion);
     ++answers;
     if (answers <= questions) {
         stemID = setInterval(animateGrow, 5, (points + 1/questions));
     }
 }
 function wrong() {
+    console.log("wrong!", this.currentqustion);
    ++answers;
    if (answers <= questions) {
       stemID = setInterval(animateWither, 5, (points - 0.2/questions));
