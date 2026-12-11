@@ -34,6 +34,12 @@ html{
 h1, h2{
     font-family: "Comfortaa", sans-serif;
 }
+.header h1 {
+    cursor: pointer;
+}
+.header h1:hover {
+    opacity: 0.8;
+}
 p {
     font-family:Georgia, 'Times New Roman', Times, serif;
 }

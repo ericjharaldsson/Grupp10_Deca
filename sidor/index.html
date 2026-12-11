@@ -11,16 +11,21 @@
     </head>
 
     <body class="body">
+        <!-- Sidans header med webbsidans huvudrubrik -->
         <div class="header">
-            <h1>Hållbara Yttersjö</h1>
+            <!-- Laddar huvudsidan när användaren klickar på rubriken -->
+            <h1 onclick="LoadPage('pagedisplay', 'main.html')">Hållbara Yttersjö</h1>
         </div>
-
+        <!-- Navigeringsmeny som innehåller webbsidans fem huvudämnen -->
         <div class="navmenu">
+            <!-- Varje subject innehåller en huvudknapp och en dropdown-meny -->
             <div class="subject">
+                <!-- Laddar återvinningssidan i iframen med id pagedisplay -->
                 <button onclick="LoadPage('pagedisplay', 'atervinning.html')">
                     Återvinning
                 </button>
-
+                <!-- Dropdown-meny som visas när muspekaren hålls över ämnet -->
+                <!-- Knapparna navigerar till specifika avsnitt med hjälp av rubrikernas id (#) -->
                 <div class="dropdown">
                     <button onclick="LoadPage('pagedisplay', 'atervinning.html#vad')">
                         Vad är återvinning?
@@ -39,7 +44,6 @@
                     </button>
                 </div>
             </div>
-
             <div class="subject">
                 <button onclick="LoadPage('pagedisplay', 'mat.html')">
                     Mat
