@@ -7,14 +7,16 @@
 </head>
 
 <body>
+    <!--Hudvudcontainer som innehåller all text på sidan-->
     <div class="maintext">
-
+    <!-- Huvudrubrik med inledning om hållbar mat. Id:t används av dropdown-menyn i index.html för att hoppa hit -->
     <h1 id="mat">Mat - från jord till bord</h1>
     <p>
         Maten vi äter påverkar miljön, ekonomin och människors hälsa. Hållbar mat handlar därför inte bara om våra egna val, 
         utan om hela kedjan från jord till bord.
     </p>
 
+    <!-- Avsnitt om klimatpåverkan och matsvinn. Id:t används av menyn för att hoppa hit -->
     <h2 id="miljo">Mat som värnar naturen</h2>
     <p>
         Maten vi äter påverkar klimatet. År 2018 uppskattades det konsumtionsbaserade klimatavtrycket från mat i Sverige till cirka 15,6 miljoner ton koldioxidekvivalenter (Östergren & Fjäll, 2024). 
@@ -28,12 +30,15 @@
         Naturvårdsverkets rapport visar att klimatpåverkan kan minska betydligt om livsmedels avfallet minskar (Östergren & Fjäll, 2024). 
         Därför rekommenderas det att planera sina måltider, förvara maten på rätt sätt och ta vara på rester för att minska matsvinnet och därmed även klimatpåverkan.
     </p>
+
+    <!-- Avsnitt om ett livsmedelssystem som håller över tid. Id:t används av menyn -->
     <h2 id="ekonomi">Ett livsmedelssystem som håller över tid</h2>
     <p>
         Företag i livsmedelskedjan måste vara lönsamma för att kunna producera mat och upprätthålla arbetstillfällen. Enligt Jordbruksverket krävs lönsamhet och konkurrenskraft för att målen i den nationella livsmedelsstrategin ska kunna nås; omvänt riskerar dålig lönsamhet att leda till minskad livsmedelsproduktion (Jordbruksverket, 2022). 
         Regeringen har som mål att öka livsmedelsproduktionen samtidigt som miljömålen uppfylls, i syfte att främja tillväxt och sysselsättning i hela landet (Regeringen, 2025).
     </p>
 
+    <!-- Avsnitt om trygg mat för alla (Agenda 2030, mål 2). Id:t används av menyn -->
     <h2 id="social">Trygg mat för alla</h2>
     <p>
         Mål 2 i Agenda 2030 fokuserar på att avskaffa hunger, uppnå tryggad livsmedelsförsörjning och förbättrad kost samt främja ett hållbart jordbruk (Regeringskansliet, u.å.).
@@ -41,42 +46,44 @@
         År 2022 bedömde Jordbruksverket att den samhälleliga utvecklingen går åt fel håll när det gäller folkhälsa och tillgången till kompetent arbetskraft (Jordbruksverket, 2022). 
         Ett hållbart livsmedelssystem måste därför ta hänsyn till både människors hälsa och tillgången till kompetent arbetskraft.
     </p>
+    <!-- Här läggs quizet in av JavaScript -->
     <div id="quizgoeshere"></div>
+    <!-- Tomma rader för mellanrum före källförteckningen -->
     <br>
     <br>
     <br>
-
+    <!-- Numrerad källförteckning. Länkarna har target="_blank" eftersom flera myndighetssidor inte tillåter att visas i en iframe, så de öppnas i en ny flik istället -->
     <h3>Källförteckning</h3>
     <ol>
         <li>
-            <a href="https://www2.jordbruksverket.se/download/18.1be9565117fd36aae6eb3fa/1648541628408/ra22_2.pdf">
+            <a href="https://www2.jordbruksverket.se/download/18.1be9565117fd36aae6eb3fa/1648541628408/ra22_2.pdf" target="_blank">
                 Jordbruksverket. (2022).<em>Uppföljning och utvärdering av livsmedelsstrategin - Årsrapport 2022.</em></a> 
         </li>
         <li>
-            <a href="https://www.livsmedelsverket.se/matvanor-halsa--miljo/kostrad/kostrad-vuxna">
+            <a href="https://www.livsmedelsverket.se/matvanor-halsa--miljo/kostrad/kostrad-vuxna" target="_blank">
                 Livsmedelsverket. (2025).<em>Kostråd för vuxna.</em></a> 
         </li>
         <li>
-            <a href="https://www.naturvardsverket.se/data-och-statistik/avfall/avfall-mat/">
+            <a href="https://www.naturvardsverket.se/data-och-statistik/avfall/avfall-mat/" target="_blank">
                 Naturvårdsverket. (2025).<em>Livsmedelsavfall i Sverige.</em></a> 
         </li>
         <li>
-            <a href="https://www.regeringen.se/contentassets/77b9be17a33f4d8a804512d4aceea517/livsmedelsstrategin-2.0.pdf">
+            <a href="https://www.regeringen.se/contentassets/77b9be17a33f4d8a804512d4aceea517/livsmedelsstrategin-2.0.pdf" target="_blank">
                 Regeringen. (2025).<em>Livsmedelsstrategin 2.0.</em></a> 
         </li>
-        </li>
         <li>
-            <a href="https://www.regeringen.se/regeringens-politik/globala-malen-och-agenda-2030/agenda-2030-mal-2-ingen-hunger/">
+            <a href="https://www.regeringen.se/regeringens-politik/globala-malen-och-agenda-2030/agenda-2030-mal-2-ingen-hunger/" target="_blank">
                 Regeringskansliet. (u.å.).<em>Agenda 2030 | Mål 2 | Ingen hunger</em></a> 
         </li>
-        </li>
         <li>
-            <a href="https://www.naturvardsverket.se/globalassets/media/publikationer-pdf/7100/978-91-620-7176-9.pdf">
+            <a href="https://www.naturvardsverket.se/globalassets/media/publikationer-pdf/7100/978-91-620-7176-9.pdf" target="_blank">
                 Östergren, K., & Fjäll, S. (2024).<em>Miljöpåverkan av livsmedelsavfall i Sverige (Rapport 7176). Naturvårdsverket.</em></a> 
         </li>
     </ol>
 <script>
+    // Anropar funktionen som hanterar filer/länkar 
     fileopenreplace()
+    // Skapar ett quiz för matsidan med klassen quiz från scripts.js.
     const matquiz = new quiz()
 </script>
 </body>

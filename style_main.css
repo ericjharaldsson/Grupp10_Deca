@@ -6,7 +6,7 @@
 
 .body{
     margin: 0px;
-    height: 100dvh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
     
@@ -95,17 +95,11 @@ p {
     font-family: "Times new roman";
 }
 .iframemain{
-    flex: 1;
+    /*flex: 1;*/
     width: 100%;
     border:none;
-}
-.sidfot{
-    background-color: #2E6F40;
-    margin:0;
-    padding: 10px;
-    box-sizing: border-box;
-    border-style: outset;
-    color: white;
+    flex: none;
+    height: calc(100dvh - 200px)
 }
 .quizanswerbutton{
     padding: 10px;
@@ -135,7 +129,6 @@ p {
     height: 30px;
     background-color: #2E6F40;
 }
-/*sidfot*/
 .sidfot {
     background-color: #2E6F40;
     border-top: 2px solid #2E6F40;
@@ -184,14 +177,6 @@ p {
     padding: 0 25px;
     font-size: 15px;
     text-align: center;
-}
-.body {
-    height: auto;
-    min-height: 100dvh;
-}
-.iframemain{
-    flex: none;
-    height: calc(100dvh - 200px);
 }
 .answerButtonDiv{
     margin-top: 4px;
@@ -249,4 +234,11 @@ p {
     .maintext{
         margin-right: 2em;
     }
+    .contents{
+        padding-right: 40px;
+    }
+    .subjects{
+        justify-content: center;
+    }
+
 }

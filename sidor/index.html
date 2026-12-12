@@ -44,11 +44,13 @@
                     </button>
                 </div>
             </div>
+
             <div class="subject">
+                <!-- Laddar matssidan i iframen med id pagedisplay -->
                 <button onclick="LoadPage('pagedisplay', 'mat.html')">
                     Mat
                 </button>
-
+                <!-- Knapparna navigerar till specifika avsnitt med hjälp av rubrikernas id (#) -->
                 <div class="dropdown">
                     <button onclick="LoadPage('pagedisplay', 'mat.html#mat')">
                         Mat - från jord till bord
@@ -128,9 +130,11 @@
         <div id="quizgoeshere"></div>
         <p> Demo av animerad blomma fins här: <a href="../blomma.html">Animerad blomma</a></p> 
     
+    <!-- Sidfot med logotyp, menylänkar och kontaktuppgifter -->
     <footer class="sidfot">
         <div class="contents">
             <a class="logo">InfoHållbar AB</a>
+            <!-- Menylänkar som byter undersida i iframen med LoadPage()-->
             <div class="subjects">
                 <a onclick="LoadPage('pagedisplay', 'main.html')">Home</a>
                 <a onclick="LoadPage('pagedisplay', 'atervinning.html')">Återvinning</a>
@@ -140,6 +144,7 @@
                 <a onclick="LoadPage('pagedisplay', 'arbetsvillkor.html')">Arbetsvillkor</a>
             </div>
         </div>
+        <!-- Copyright och e-postadress -->
         <div class="company">
             © 2026 InfoHållbar AB · support@infohallbar.se
         </div>
