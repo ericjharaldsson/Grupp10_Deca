@@ -1,17 +1,26 @@
-/*margin: Xpx;*/
-@import url('https://fonts.googleapis.com/css2?family=Charmonman:wght@400;700&family=Comfortaa:wght@300..700&display=swap');
+/* Import av typsnitt */
 @import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&family=Orbitron:wght@400..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
 
+/* generella sidinställningar */
 .body{
     margin: 0px;
     display: flex;
     flex-direction: column;
-    
-    
-    /*background-color:#C1D9C1;*/
 }
+html{
+    margin: 0px;
+}
+
+/* Generella inställningar */ 
+h1, h2{
+    font-family: "Comfortaa", sans-serif;
+}
+
+p {
+    font-family:Georgia, 'Times New Roman', Times, serif;
+}
+
+/* Headern */
 .header {
     height: 100px;
     padding: 25px;
@@ -28,25 +37,18 @@
     color: #d8f8e1;
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
 }
-html{
-    margin: 0px;
-}
-h1, h2{
-    font-family: "Comfortaa", sans-serif;
-}
 .header h1 {
     cursor: pointer;
 }
 .header h1:hover {
     opacity: 0.8;
 }
-p {
-    font-family:Georgia, 'Times New Roman', Times, serif;
-}
 .navmenu {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
 }
+
+/* Huvudmenyn */ 
 .subject {
     position: relative;
 }
@@ -62,6 +64,11 @@ p {
 .subject > button:hover {
     background-color: #275e36;
 }
+
+.subject:hover .dropdown {
+    display: block;
+}
+/* Undermenyn */
 .dropdown {
     display: none;
     position: absolute;
@@ -69,9 +76,6 @@ p {
     left: 0;
     width: 100%;
     z-index: 10;
-}
-.subject:hover .dropdown {
-    display: block;
 }
 .dropdown button {
     display: block;
@@ -86,27 +90,25 @@ p {
 .dropdown button:hover {
     background-color: #275e36;
 }
+
+/* Textblocket */
 .maintext{
     margin-top: 2rem;
     margin-left: 2em;
     margin-right: 2em;
-
     text-indent: 2em;
-    font-family: "Times new roman";
+    font-family: "Comfortaa";
 }
-/*.maintext{
-    margin-right: 360px;
-}*/
 .iframemain{
     height: 100dvh;
     width: 100%;
     border:none;
-    
 }
+
+/* Quizz */
 .quizanswerbutton{
     padding: 10px;
     justify-content: center;
-    
     align-items: center;
     min-height: 30px;
     border: 1px outset white;
@@ -116,7 +118,6 @@ p {
     display: grid;
 }
 .quizUIbutton{
-    
     padding: 10px;
     margin: 10px;
     border: 1px outset white;
@@ -129,6 +130,16 @@ p {
     height: 30px;
     background-color: #2E6F40;
 }
+.answerButtonDiv{
+    margin-top: 4px;
+    padding: 10px;
+    margin-top: 4px
+}
+.qustionspace{
+    display: flex;
+}
+
+/* Sidfot */
 .sidfot {
     background-color: #2E6F40;
     border-top: 2px solid #2E6F40;
@@ -142,14 +153,8 @@ p {
     color: #e0e0e0;
     text-decoration: none;
 }
-.contents {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    padding: 20px 40px;
-    padding-right: 400px;
-}
+
+
 .logo {
     font-weight: bold;
     font-size: 18px;
@@ -178,13 +183,15 @@ p {
     font-size: 15px;
     text-align: center;
 }
-.answerButtonDiv{
-    margin-top: 4px;
-    padding: 10px;
-    margin-top: 4px
-}
-.qustionspace{
+
+/* Funfact */
+.contents {
     display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 40px;
+    padding-right: 400px;
 }
 .funfact{
     position: fixed;
