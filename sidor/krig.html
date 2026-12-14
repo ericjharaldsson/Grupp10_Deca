@@ -56,5 +56,7 @@
 <script>
     fileopenreplace()
     const pagequiz = new quiz()
+    window.addEventListener("load", reportHeight);
+    new ResizeObserver(reportHeight).observe(document.documentElement);
 </script>
 </html>

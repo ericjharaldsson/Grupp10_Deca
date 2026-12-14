@@ -24,5 +24,8 @@
     fileopenreplace()
     // Skapar ett quizobjekt för återvinningssidan
     const arbetsvillkor = new quiz()
+    
+    window.addEventListener("load", reportHeight);
+    new ResizeObserver(reportHeight).observe(document.documentElement);
 </script>
 </html>

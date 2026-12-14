@@ -3,6 +3,11 @@ function LoadPage(element, newsource)//switched iframe to new one
         document.getElementById(element).src = newsource;
     }
     
+function reportHeight() {//reports iframe wanted length
+    const height = document.documentElement.scrollHeight;
+    parent.postMessage({ type: "iframe-height", height }, "*");
+}
+
 class quiz
 {
     constructor()
@@ -41,9 +46,13 @@ class quiz
                 this.graficsHandler(this.output[1][this.currentqustion]);
 
             }
+        window.addEventListener('message', (event) => {//lisnar för memory from index. och castar den vidare till flower
+            if(event.data.type == "flowerMemory"){this.flower.contentWindow.postMessage({type: "flowerMemory", data: event.data.data}, "*");}
+})
         })
         this.quizplacer = document.getElementById("quizgoeshere");
         //document.getElementById("testp").innerHTML = "test";
+        
         console.log("quiz setup complete")
     }
     generate()//creates qustions, qustion answer buttons and
@@ -64,27 +73,13 @@ class quiz
         const butonspace = document.createElement("div");
         butonspace.style.flex = "1";
         butonspace.style.border = "outset";
+
         const qustionExpspace = document.createElement("div");
         qustionExpspace.style.flex = "1";
         qustionExpspace.style.alignContent = "center"
         qustionExpspace.style.border = "outset";
-
-        const flowerdiv = document.createElement("div");
-        flowerdiv.style.flex = "1";
-        flowerdiv.style.alignContent = "center"
-        flowerdiv.style.border = "outset";
-
-        const flower = document.createElement("iframe");
-        flower.id = "flowerframe"
-        flower.style.height = '146.7966mm';
-        flower.style.width = '78.194328mm';
-        flower.src = "../blomma.svg";
-        flowerdiv.appendChild(flower);
-
-
-        flowerdiv.appendChild(flower);
     
-        row.append(butonspace, qustionExpspace, flowerdiv);
+        row.append(butonspace, qustionExpspace);
         this.qustionspace.appendChild(row);
 
         document.getElementById("qustionspace").height;
@@ -121,14 +116,15 @@ class quiz
         if (answer == this.rightAnswers[this.currentqustion]){
            // console.log("right!", this.currentqustion);
             this.output[1][this.currentqustion] = 1;
-            window.parent.postMessage({type: "flowerresult", data: [this.output]},"*")
         }   
 
         else{
            // console.log("wrong!", this.currentqustion);
             this.output[1][this.currentqustion] = 0;
-            window.parent.postMessage({type: "flowerresult", data: [this.output]},"*")
         }
+        this.flower.contentWindow.postMessage(//sends answer to flower
+        {type: "flowerresult", data: this.output[1]}, "*");
+
         this.graficsHandler(answer);
         this.resultMessanger();
 
@@ -165,9 +161,14 @@ class quiz
     {   
         const quizUI = document.createElement("div");
         const qustionspace = document.createElement("div")
-        quizUI.style.border = "outset";;
+        
+        this.quizplacer.style.display = "flex";
+
+        quizUI.style.border = "outset";
+        quizUI.style.flexGrow = "1";
+
         this.quizplacer.appendChild(quizUI);
-        quizUI.appendChild(qustionspace)
+        quizUI.appendChild(qustionspace);
 
         const row = document.createElement("div");
         row.style.display = "flex";
@@ -199,9 +200,30 @@ class quiz
         BTNclear.className="quizUIbutton";
         BTNclear.addEventListener("click", () => {this.output[1] = [], this.generate(), this.resultMessanger()});
         quizclear.appendChild(BTNclear)
+
+        
+
+        const flowerdiv = document.createElement("div");
+        flowerdiv.style.alignContent = "center"
+        flowerdiv.style.border = "outset";
+        
+        this.flower = document.createElement("iframe");
+        this.flower.id = "flowerframe"
+        this.flower.style.height = '146.7966mm';
+        this.flower.style.width = '78.194328mm';
+        this.flower.src = "../blomma.html";
+        flowerdiv.appendChild(this.flower);
+        
+        flowerdiv.style.flexShrink = "1"
+
+
+        flowerdiv.appendChild(this.flower);
+        this.quizplacer.appendChild(flowerdiv)
+
         return qustionspace
         
     }
+    
 }
 
 function fileopenreplace(){//opens index if another file was opened in file explorer
@@ -209,95 +231,3 @@ function fileopenreplace(){//opens index if another file was opened in file expl
     window.location.replace('index.html');
   }
 }
-
-
-    
-     startStemScale = 0.4;
-     startStemTransform = 20;
-     points = 0.0;
-     answers = 0;
-     questions = 10;
-     stemID = NaN;
-
-function flowerINIT(){
-}
-
-
-function animateGrow(end) {
-    
-    
-    const flowerframe = document.getElementById('flowerframe');
-    plant = flowerframe.contentWindow.getElementById("plant");
-    petals_small = flowerframe.contentWindow.getElementById("petals_small").children;
-    petals_big = flowerframe.contentWindow.getElementById("petals_big").children;
-   points += 0.001
-   const s = startStemScale + (1-startStemScale)*points;
-   const t = startStemTransform -((startStemTransform)*points);
-   plant.setAttribute(
-      "transform", 
-      "translate(0, " + t.toString() + "), scale("+ s.toString() + ", " + s.toString() + ")"
-   );
-
-   if (points > 0.5) {
-      document.getElementById("leaves").setAttribute("visibility", "visible");
-      document.getElementById("leaf_big_bottom").transform.baseVal.getItem(1).setScale(points*2-1, points*2-1);
-      document.getElementById("leaf_small").transform.baseVal.getItem(1).setScale(points*2-1, points*2-1);
-      document.getElementById("leaf_big_top").transform.baseVal.getItem(1).setScale(points*2-1, points*2-1);
-   };
-   if (points > 0.67) {
-      document.getElementById("flowers").setAttribute("visibility", "visible");
-      document.getElementById("bud_big").transform.baseVal.getItem(1).setScale(points*3-2, points*3-2);
-      document.getElementById("bud_small").transform.baseVal.getItem(1).setScale(points*3-2, points*3-2);
-      for (const petal of petals_small) {
-         petal.transform.baseVal.getItem(1).setScale(points*3-2, points*3-2);
-      }
-      for (const petal of petals_big) {
-         petal.transform.baseVal.getItem(1).setScale(points*3-2, points*3-2);
-      }
-   }
-   if (points > end) {
-      window.clearInterval(stemID);
-      stemID = false;
-   };
-}
-
-
-function animateWither(end) {
-   points -= 0.001
-   const s = startStemScale + (1-startStemScale)*points;
-   const t = startStemTransform -((startStemTransform)*points);
-   plant.setAttribute(
-      "transform", 
-      "translate(0, " + t.toString() + "), scale("+ s.toString() + ", " + s.toString() + ")"
-   );
-    
-   if (points < end) {
-      window.clearInterval(stemID);
-      stemID = false;
-   };
-}
-
-function corect() {
-    console.log("right!", this.currentqustion);
-    ++answers;
-    if (answers <= questions) {
-        stemID = setInterval(animateGrow, 5, (points + 1/questions));
-    }
-}
-function wrong() {
-    console.log("wrong!", this.currentqustion);
-   ++answers;
-   if (answers <= questions) {
-      stemID = setInterval(animateWither, 5, (points - 0.2/questions));
-   }
-   if (points > 0.5) {
-      if (Math.random() > 0.5) {
-         dropLeaf(document.getElementById("leaf_big_bottom"))
-      } else if (Math.random() > 0.5) {
-         dropLeaf(document.getElementById("leaf_small"))
-      } else if (Math.random() > 0.5) {
-         dropLeaf(document.getElementById("leaf_big_top"))
-      };
-   }
-}
-

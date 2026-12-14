@@ -85,5 +85,8 @@
     fileopenreplace()
     // Skapar ett quiz för matsidan med klassen quiz från scripts.js.
     const matquiz = new quiz()
+    
+    window.addEventListener("load", reportHeight);
+    new ResizeObserver(reportHeight).observe(document.documentElement);
 </script>
 </body>

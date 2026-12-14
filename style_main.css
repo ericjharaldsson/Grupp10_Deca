@@ -99,6 +99,9 @@ p {
     text-indent: 2em;
     font-family: "Comfortaa";
 }
+.maintext{
+    margin-right: 360px;
+}
 .iframemain{
     height: 100dvh;
     width: 100%;

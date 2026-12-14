@@ -32,7 +32,8 @@
     fileopenreplace()
 
     const ecocontrolquiz = new quiz()
-    
+    window.addEventListener("load", reportHeight);
+    new ResizeObserver(reportHeight).observe(document.documentElement);
         //const testquiz = new quiz(
         //["What is 2 + 2?", "Capital of Sweden?"],
         //[["3", "4", "5"], ["Oslo", "Stockholm", "Helsinki"]],

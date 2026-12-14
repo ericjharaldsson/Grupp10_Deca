@@ -259,10 +259,12 @@
 
         allQuizes = [ecokontrol, atervinning, mat, krig, arbetsvillkor] //lista av alla quizer
         for(quiz of allQuizes){
-            //answerarchive[0].push(...quiz[4].flat());
+            //answerarchive[0].push(...quiz[4].flat());             depreciated
             //answerarchive[1] = Array().fill(0,0,quiz[0].length);
             totalQlength += quiz[2].flat().length; //counts total amount of qustions
         }
+
+        window.parent.postMessage({type: "totalQforflower", data: totalQlength},"*");
         progressbar()
         console.log("total amount of qustions:", totalQlength);
         console.log("answerarchive",answerarchive);
@@ -327,6 +329,11 @@
                 return
             }
             document.getElementById("completebar").style.width = progress + "%";
+
+            iframe.contentWindow.postMessage({type: "flowerMemory", data: answerarray}, "*");
+
+
+
         }
 
         window.addEventListener('message', (event) => {
@@ -344,6 +351,9 @@
             
             //document.getElementById("testp").textContent = answerarchive;
             })
-
+        window.addEventListener("message", (event) => {//resises the iframe based on requested height
+            if (event.data.type == "iframe-height") {
+            document.getElementById("pagedisplay").style.height = event.data.height + "px";
+        }});
     </script>
 </html>

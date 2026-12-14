@@ -382,14 +382,51 @@ function wrong() {
 }
 
 // getting quizz length for correct animation
-function totalQlength(i) {questions = i}
+//function totalQlength(i) {questions = i}
+//window.addEventListener('message', (event) => {
+//                if(event.data.type == ""){
+//                }
+//                else{
+//                    return
+//                }
+//            })
+
 window.addEventListener('message', (event) => {
-                if(event.data.type == ""){
+                if(event.data.type == "totalQforflower"){
+                  questions = event.data.data;
                 }
                 else{
                     return
                 }
             })
+
+window.addEventListener('message', (event) => {
+    if(event.data.type == "flowerresult"){
+      answer = event.data.data; // 1 för rätt 0 för fell
+      console.log("flower message data:", event.data.data)
+      if (answer == 1)(corect())
+      if (answer == 0)(wrong())
+    }
+    else{
+        return
+    }
+})
+window.addEventListener('message', (event) => {
+    if(event.data.type == "flowerMemory"){
+      
+      console.log("flower message data:", event.data.data)
+      for(answer of event.data.data){
+         console.log("flower memory:", answer)
+         if (answer == 1)(corect())
+         if (answer == 0)(wrong())
+      }
+    }
+    else{
+        return
+    }
+})
+
+
 </script>
 
 </body>
