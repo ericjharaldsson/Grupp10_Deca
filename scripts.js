@@ -209,8 +209,8 @@ class quiz
         
         this.flower = document.createElement("iframe");
         this.flower.id = "flowerframe"
-        this.flower.style.height = '146.7966mm';
-        this.flower.style.width = '78.194328mm';
+        this.flower.style.height = '155mm';
+        this.flower.style.width = '85mm';
         this.flower.src = "../blomma.html";
         flowerdiv.appendChild(this.flower);
         
