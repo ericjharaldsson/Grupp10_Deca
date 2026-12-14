@@ -195,11 +195,54 @@
                  "Mål 16 handlar om fredliga och inkluderande samhällen, eftersom en hållbar framtid inte går att bygga mitt i ett krig."],
                 "krig.html"]
 
-        arbetsvillkor = [['What is 2 + 2?', 'Capital of Sweden?'],
-                        [['3', '4', '5'], ['Oslo', 'Stockholm', 'Helsinki']],
-                        ['4', 'Stockholm'],
-                        ["Source: Basic Math", "Learn geography"],
-                        "arbetsvillkor.html"]
+        // Quizzfrågor om arbetsvillkor
+        arbetsvillkor = [
+            [
+                // Frågpor
+                'Vad blir konsekvensen i globala digitala branscher om beställare enbart styr efter lägsta pris?', 
+                'Hur kan global infrastruktur och olika tidszoner vara en fördel i modernt arbete?', 
+                'Vad är den stora risken om vi saknar gemensamma regler och standarder för global innovation och infrastruktur?', 
+                'Vilken motsägelse kring den tekniska utvecklingen sedan industrialiseringen lyfts fram i texten?'
+            ],
+            [
+                // Svar
+                [
+                    'Att konkurrensen om jobben minskar i hela världen.', 
+                    'Att företag som struntar i anständiga arbetsvillkor och miljö gynnas.', 
+                    'Att levnadskostnaderna automatiskt sjunker i länder med starka rättigheter.'
+                ],
+                [
+                    'Det gör att ingen behöver arbeta på kontor längre.', 
+                    'Det tar bort behovet av internationella regler och standarder.', 
+                    'System kan övervakas dygnet runt utan att enskilda personer behöver jobba natt.'
+                ],
+                [
+                    'Att tekniken slutar utvecklas i resursstarka regioner.', 
+                    'Att billig arbetskraft och svag lokal infrastruktur utnyttjas av resursstarka aktörer.', 
+                    'Att information och kompetens delas för långsamt mellan länder.'
+                ],
+                [
+                    'Vi jobbar mindre än förr, men har inte råd att konsumera lika mycket.', 
+                    'Tekniken borde ge oss mindre stress och miljöpåverkan, men istället konsumerar och stressar vi mer.', 
+                    'Vi lägger mer tid på basala behov idag än vad man gjorde före industrialiseringen.'
+                ]
+            ],
+            [
+                // Rätt svar
+                'Att företag som struntar i anständiga arbetsvillkor och miljö gynnas.', 
+                'System kan övervakas dygnet runt utan att enskilda personer behöver jobba natt.', 
+                'Att billig arbetskraft och svag lokal infrastruktur utnyttjas av resursstarka aktörer.', 
+                'Tekniken borde ge oss mindre stress och miljöpåverkan, men istället konsumerar och stressar vi mer.'
+            ],
+            [
+                // Kuriosa
+                'När ett jobb kan utföras var som helst blir det lätt en prisjakt över landsgränserna. För att motverka lönedumpning måste både studior, produktionsbolag och frilansare ställa etiska krav på varandra genom hela leverantörskedjan.',
+                'Genom att lämna över arbetsuppgifter mellan olika tidszoner – ibland kallat "follow-the-sun"-modellen – kan kritiska system hållas igång 24 timmar om dygnet samtidigt som personalen får arbeta dagtid där de bor.',
+                'Utan tydliga ramverk och internationella avtal kan digitaliseringen skapa nya former av ojämlikhet, där resursstarka företag lägger ut krävande arbete i regioner med sämre skyddsnät och lägre löner.',
+                'Trots att automatisering och modern teknik har gjort det möjligt att producera varor och tjänster på en bråkdel av tiden jämfört med förr, har vinsten ofta tagits ut i ökad konsumtion och högre tempo snarare än mer fritid och lägre resursförbrukning.'
+            ],
+                'arbetsvillkor.html'
+        ]
 
         allQuizes = [ecokontrol, atervinning, mat, krig, arbetsvillkor] //ect
         for(quiz of allQuizes){
