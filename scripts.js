@@ -1,4 +1,4 @@
-function LoadPage(element, newsource)
+function LoadPage(element, newsource)//switched iframe to new one
     {
         document.getElementById(element).src = newsource;
     }
@@ -7,11 +7,12 @@ class quiz
 {
     constructor()
     {
-        this.output = [location.pathname.split("/").pop(),[]];
-        window.parent.postMessage({type: "quizdatarequest", data: this.output[0]},"*");
+        //comstructs the variables
+        this.output = [location.pathname.split("/").pop(),[]]; //file the class exists in
+        window.parent.postMessage({type: "quizdatarequest", data: this.output[0]},"*");//sends message with name of current file
         console.log("quiz data request sent");
 
-        window.addEventListener('message', (event) => {
+        window.addEventListener('message', (event) => {//listens for quiz data from index
             if(event.data.type == "quizdata"){
                 console.log("quiz data recieved");
                 console.log(event.data.data);
@@ -32,19 +33,20 @@ class quiz
                 this.currentqustion = 0;
                 this.generate();
             }})
-        window.addEventListener('message', (event) => {
+        window.addEventListener('message', (event) => {//listens for quiz memory data
             if(event.data.type == "quizmemory"){
                 console.log(event.data.data)
                 this.output = event.data.data[0];
-                this.lastanswer = event.data.data[1]
+                this.lastanswer = event.data.data[1] ?? new Array(this.questions.length).fill(-1);
                 this.graficsHandler(this.output[1][this.currentqustion]);
+
             }
         })
         this.quizplacer = document.getElementById("quizgoeshere");
         //document.getElementById("testp").innerHTML = "test";
         console.log("quiz setup complete")
     }
-    generate()
+    generate()//creates qustions, qustion answer buttons and
     {
         //console.log("quiz created");
         //console.log(this.currentqustion,this.output[0]);
@@ -87,7 +89,7 @@ class quiz
 
         document.getElementById("qustionspace").height;
         
-        const p = document.createElement("p");
+        const p = document.createElement("p");//creates qustion
         p.textContent = this.answerDesc[this.currentqustion];
         p.id="ADescP";
         p.style.alignSelf = "center"
@@ -96,7 +98,7 @@ class quiz
         p.style.display = "none";
         
     
-        for (const answer of this.answerOptions[this.currentqustion]){
+        for (const answer of this.answerOptions[this.currentqustion]){//answer buttons
             const div = document.createElement("div");
             div.className="answerButtonDiv"
             butonspace.appendChild(div);
@@ -114,26 +116,27 @@ class quiz
         if(this.output[1][this.currentqustion]){this.graficsHandler(this.output[1][this.currentqustion]);}
         console.log("this.output", this.output[1][this.currentqustion]);
     }
-    answerHandler(answer)
+    answerHandler(answer)//handles what happens after quiz answer is given
     {
         if (answer == this.rightAnswers[this.currentqustion]){
            // console.log("right!", this.currentqustion);
             this.output[1][this.currentqustion] = 1;
-            corect();
+            window.parent.postMessage({type: "flowerresult", data: [this.output]},"*")
         }   
 
         else{
            // console.log("wrong!", this.currentqustion);
             this.output[1][this.currentqustion] = 0;
-            wrong()
+            window.parent.postMessage({type: "flowerresult", data: [this.output]},"*")
         }
         this.graficsHandler(answer);
         this.resultMessanger();
 
     }
     resultMessanger(){window.parent.postMessage({type: "results", data: [this.output,this.lastanswer]},"*");}
+    //
 
-    graficsHandler(answer = "-1")
+    graficsHandler(answer = "-1")//handles color, colors answer options green/red after answer, and changes the color of clicked button to a darker one
     {
         if(answer != "-1")
         {
@@ -158,7 +161,7 @@ class quiz
             document.getElementById("ADescP").style.display = "block";
         }
     }
-    createElements()
+    createElements() //creates  elemets that only need to be defined on page load, like back and fourth buttons and returns the div qustions go in
     {   
         const quizUI = document.createElement("div");
         const qustionspace = document.createElement("div")
@@ -199,35 +202,9 @@ class quiz
         return qustionspace
         
     }
-    /*maybe send N of questions*/ 
-    /*blomman får en delta +-1 i method call*/ 
 }
 
-class Footer extends HTMLElement {
-    connectedCallback() {
-        this.innerHTML = `    
-            <footer class="sidfot"> 
-                <div class="contents">
-                <a class="logo">InfoHållbar AB</a>
-                  <div class="subjects">
-                      <a href="index.html">Home</a>
-                      <a href="atervinning.html">Återvinning</a>
-                      <a href="mat.html">Mat</a>
-                      <a href="krig.html">Krig</a>
-                      <a href="ecokontrol.html">Ekologisk kontroll</a>
-                      <a href="jamstallda_arbetsvillkor.html">Jämställda arbetsvillkor</a>
-                      <a href="quiz.html">Göra quiz</a>
-                  </div>
-                </div>
-                <div class="company">
-                  © 2026 InfoHållbar AB · info@hallbar.se
-                </div>         
-            </footer>     
-        `;
-    }
-}
-
-function fileopenreplace(){
+function fileopenreplace(){//opens index if another file was opened in file explorer
     if (window.self === window.top) {
     window.location.replace('index.html');
   }
