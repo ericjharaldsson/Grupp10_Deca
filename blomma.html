@@ -291,7 +291,7 @@ var startStemTransform = 20;
 var points = 0.0;
 var highest_points = 0.0;
 var answers = 0;
-var questions = 10;
+var questions = 1;
 var stemID = NaN;
 
 // Getting itms from the svg
@@ -412,22 +412,6 @@ window.addEventListener('message', (event) => {
         return
     }
 })
-window.addEventListener('message', (event) => {
-    if(event.data.type == "flowerMemory"){
-      
-      console.log("flower message data:", event.data.data)
-      for(answer of event.data.data){
-         console.log("flower memory:", answer)
-         if (answer == 1)(corect())
-         if (answer == 0)(wrong())
-      }
-    }
-    else{
-        return
-    }
-})
-
-
 </script>
 
 </body>
