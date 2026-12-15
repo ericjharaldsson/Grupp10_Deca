@@ -122,15 +122,12 @@ class quiz
         if (answer == this.rightAnswers[this.currentqustion]){
            // console.log("right!", this.currentqustion);
             this.output[1][this.currentqustion] = 1;
-        }   
+            this.flower.contentWindow.postMessage({type: "flowerresult", data: 1}, "*")}   
 
         else{
            // console.log("wrong!", this.currentqustion);
             this.output[1][this.currentqustion] = 0;
-        }
-        this.flower.contentWindow.postMessage(//sends answer to flower
-        {type: "flowerresult", data: this.output[1]}, "*");
-
+            this.flower.contentWindow.postMessage({type: "flowerresult", data: 0}, "*")}
         this.graficsHandler(answer);
         this.resultMessanger();
 
