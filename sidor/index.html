@@ -126,7 +126,7 @@
             </div>
         </div>
         
-        <div id="completebar"></div>
+        <!-- <div id="completebar"></div>-->
         <iframe src="main.html" class="iframemain" id="pagedisplay" scrolling="no"></iframe>
         
         <div id="quizgoeshere"></div>
@@ -275,9 +275,9 @@
             })
         
         progressbar()
-        console.log("total amount of qustions:", totalQlength);
+        //console.log("total amount of qustions:", totalQlength);
         
-        console.log("answerarchive",answerarchive);
+        //console.log("answerarchive",answerarchive);
         
         
         iframe.addEventListener('load', showFunFact); // nytt fun fact varje gång en sida laddas i iframen
@@ -285,9 +285,9 @@
 
         window.addEventListener('message', (event) => {  //listens for quiz data request, answers with the quiz list that includes right pagename
                 if(event.data.type == "quizdatarequest"){
-                    console.log("quiz data request recieved");
+                    //console.log("quiz data request recieved");
                     iframe.contentWindow.postMessage({type: "quizdata", data: quizsetup(event.data.data)},"*")
-                    console.log("quizdatarequest event data", event.data.data); 
+                    //console.log("quizdatarequest event data", event.data.data); 
                     memorysetup(event.data.data) //event.data.data is file name
                 }
                 else{
@@ -297,8 +297,8 @@
 
         function quizsetup(destination){
 
-            console.log("quizsetup activated");
-            console.log(destination);
+           // console.log("quizsetup activated");
+            //console.log(destination);
             
             return allQuizes.find(f => f.includes(destination))//filters the right quiz based on dest file
         }
@@ -329,17 +329,17 @@
             
             answerarray = answerarchive.flat(2).filter(f => f == 0 || f == 1); //filters answerarchive(list of lists) into list of yes/no answers
             
-            console.log("progressbar log", answerarchive);
-            console.log("progressbar log", answerarray);
+            //console.log("progressbar log", answerarchive);
+            //console.log("progressbar log", answerarray);
             progress = answerarray.length ? answerarray.filter(f => f == 1).length / totalQlength*100: -1;
-            console.log(progress);
+            //console.log(progress);
 
             if(progress == -1){
                 console.log("progressbar error");
                 return
             }
-            document.getElementById("completebar").style.width = progress + "%";
-
+            //document.getElementById("completebar").style.width = progress + "%";
+            //vi besämde oss at inte ha progress bar
             iframe.contentWindow.postMessage({type: "flowerMemory", data: answerarray}, "*");
 
 

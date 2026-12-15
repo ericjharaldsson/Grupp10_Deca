@@ -15,12 +15,12 @@ class quiz
         //comstructs the variables
         this.output = [location.pathname.split("/").pop(),[]]; //file the class exists in
         window.parent.postMessage({type: "quizdatarequest", data: this.output[0]},"*");//sends message with name of current file
-        console.log("quiz data request sent");
+       // console.log("quiz data request sent");
 
         window.addEventListener('message', (event) => {//listens for quiz data from index
             if(event.data.type == "quizdata"){
-                console.log("quiz data recieved");
-                console.log(event.data.data);
+                //console.log("quiz data recieved");
+                //console.log(event.data.data);
                 this.questions = event.data.data[0];
                 this.answerOptions = event.data.data[1];
                 this.rightAnswers = event.data.data[2];
@@ -43,7 +43,7 @@ class quiz
             }})
         window.addEventListener('message', (event) => {//listens for quiz memory data
             if(event.data.type == "quizmemory"){
-                console.log(event.data.data)
+                //console.log(event.data.data)
                 this.output = event.data.data[0];
                 this.lastanswer = event.data.data[1] ?? new Array(this.questions.length).fill(-1);
                 this.graficsHandler(this.output[1][this.currentqustion]);
@@ -112,7 +112,7 @@ class quiz
             this.graficsHandler(this.lastanswer[this.currentqustion]);
         }
         if(this.output[1][this.currentqustion]){this.graficsHandler(this.output[1][this.currentqustion]);}
-        console.log("this.output", this.output[1][this.currentqustion]);
+        //console.log("this.output", this.output[1][this.currentqustion]);
     }
     answerHandler(answer)//handles what happens after quiz answer is given
     {
@@ -157,7 +157,7 @@ class quiz
             document.getElementById("ADescP").style.display = "block";
         }
     }
-    createElements() //creates  elemets that only need to be defined on page load, like back and fourth buttons and returns the div qustions go in
+    createElements() //creates  elemets that only need to be defined on page load, like back and forward buttons and returns the div qustions go in
     {   
         const quizUI = document.createElement("div");
         const qustionspace = document.createElement("div")
@@ -204,7 +204,7 @@ class quiz
         window.addEventListener('message', (event) => {//answers total q req with total qustion amount
             if(event.data.type == "flowerQreq"){
             this.flower.contentWindow.postMessage({type: "totalQforflower", data: this.totalQlength}, "*")//sends total q number to flower
-            console.log("flower qustion amount:", event.data.data)
+            //console.log("flower qustion amount:", event.data.data)
         }})
 
         const flowerdiv = document.createElement("div");
