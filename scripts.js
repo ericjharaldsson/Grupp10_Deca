@@ -37,11 +37,8 @@ class quiz
                 
                 this.currentqustion = 0;
                 this.generate();
-                window.parent.postMessage({type: "totaQreq"}, "*")
-                window.addEventListener('message', (event) => {//lisnar för total antal fragor from index. och castar den vidare till flower
-                    if(event.data.type == "totalQforflower"){
-                    this.totalQlength = event.data.data;
-                    console.log(this.totalQlength)}})
+                this.totalQlength = this.questions.length;
+                
 
             }})
         window.addEventListener('message', (event) => {//listens for quiz memory data
