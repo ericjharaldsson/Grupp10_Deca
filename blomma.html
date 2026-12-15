@@ -305,7 +305,7 @@ function animateGrow(end) {
    points += 0.001
    if (points > highest_points) {highest_points = points}
    const s = startStemScale + (1-startStemScale)*points;
-   const t = startStemTransform - ((startStemTransform)*points);
+   const t = startStemTransform -((startStemTransform)*points);
    // Setting stem scale
    plant.setAttribute(
       "transform", 
@@ -360,7 +360,7 @@ function animateWither(end) {
 function corect() {
     ++answers;
     if (answers <= questions) {
-        stemID = setInterval(animateGrow, 5, (points + 1.0/parseFloat(questions)));
+        stemID = setInterval(animateGrow, 5, (points + 1/questions));
     }
 }
 
@@ -368,7 +368,7 @@ function corect() {
 function wrong() {
    ++answers;
    if (answers <= questions) {
-      stemID = setInterval(animateWither, 5, (points - 0.2/parseFloat(questions)));
+      stemID = setInterval(animateWither, 5, (points - 0.2/questions));
    }
    // Dropping leafs
    if (highest_points > 0.5) {
@@ -403,7 +403,8 @@ window.addEventListener('message', (event) => {
 
 window.addEventListener('message', (event) => {
     if(event.data.type == "flowerresult"){
-      answer = event.data.data; // 1 för rätt 0 för fel
+      answer = event.data.data; // 1 för rätt 0 för fell
+      console.log("flower message data:", event.data.data)
       if (answer == 1)(corect())
       if (answer == 0)(wrong())
     }
@@ -411,7 +412,28 @@ window.addEventListener('message', (event) => {
         return
     }
 })
+window.addEventListener('message', (event) => {
+    if(event.data.type == "flowerMemory"){
+      
+      console.log("flower message data:", event.data.data)
+      for(answer of event.data.data){
+         console.log("flower memory:", answer)
+         if (answer == 1)(corect())
+         if (answer == 0)(wrong())
+      }
+    }
+    else{
+        return
+    }
+})
 window.parent.postMessage({type: "flowerQreq"},"*");//sends total q reqest
+window.addEventListener('message', (event) => {
+    if(event.data.type == "totalQforflower"){
+      console.log("flower qustion amount:", event.data.data)
+    }
+})
+
+
 
 </script>
 
