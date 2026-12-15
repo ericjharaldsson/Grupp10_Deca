@@ -426,6 +426,13 @@ window.addEventListener('message', (event) => {
         return
     }
 })
+window.parent.postMessage({type: "flowerQreq"},"*");//sends total q reqest
+window.addEventListener('message', (event) => {
+    if(event.data.type == "totalQforflower"){
+      console.log("flower qustion amount:", event.data.data)
+    }
+})
+
 
 
 </script>

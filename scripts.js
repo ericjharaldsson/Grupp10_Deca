@@ -37,6 +37,12 @@ class quiz
                 
                 this.currentqustion = 0;
                 this.generate();
+                window.parent.postMessage({type: "totaQreq"}, "*")
+                window.addEventListener('message', (event) => {//lisnar för total antal fragor from index. och castar den vidare till flower
+                    if(event.data.type == "totalQforflower"){
+                    this.totalQlength = event.data.data;
+                    console.log(this.totalQlength)}})
+
             }})
         window.addEventListener('message', (event) => {//listens for quiz memory data
             if(event.data.type == "quizmemory"){
@@ -45,11 +51,11 @@ class quiz
                 this.lastanswer = event.data.data[1] ?? new Array(this.questions.length).fill(-1);
                 this.graficsHandler(this.output[1][this.currentqustion]);
 
-            }
+            }})
         window.addEventListener('message', (event) => {//lisnar för memory from index. och castar den vidare till flower
-            if(event.data.type == "flowerMemory"){this.flower.contentWindow.postMessage({type: "flowerMemory", data: event.data.data}, "*");}
-})
-        })
+            if(event.data.type == "flowerMemory"){this.flower.contentWindow.postMessage({type: "flowerMemory", data: event.data.data}, "*");}})
+        
+
         this.quizplacer = document.getElementById("quizgoeshere");
         //document.getElementById("testp").innerHTML = "test";
         
@@ -201,7 +207,11 @@ class quiz
         BTNclear.addEventListener("click", () => {this.output[1] = [], this.generate(), this.resultMessanger()});
         quizclear.appendChild(BTNclear)
 
-        
+        window.addEventListener('message', (event) => {//answers total q req with total qustion amount
+            if(event.data.type == "flowerQreq"){
+            this.flower.contentWindow.postMessage({type: "totalQforflower", data: this.totalQlength}, "*")//sends total q number to flower
+            console.log("flower qustion amount:", event.data.data)
+        }})
 
         const flowerdiv = document.createElement("div");
         flowerdiv.style.alignContent = "center"
@@ -219,7 +229,9 @@ class quiz
 
         flowerdiv.appendChild(this.flower);
         this.quizplacer.appendChild(flowerdiv)
+        
 
+        
         return qustionspace
         
     }

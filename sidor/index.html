@@ -162,6 +162,8 @@
         answerarchive = [];
         pastAlog = [];
         totalQlength = 0
+        const iframe = document.getElementById('pagedisplay');
+
         ecokontrol =   [['Vad innebär ekologisk kontroll?', 'Vad orsakar övergödning?', 'Varför är kemikalier som PFAS ett så stort problem?'],
                         [['Att människan styr och skyddar ekologin', 
                         'Att man låter naturen sköta sig själv helt utan inblandning',
@@ -263,15 +265,23 @@
             //answerarchive[1] = Array().fill(0,0,quiz[0].length);
             totalQlength += quiz[2].flat().length; //counts total amount of qustions
         }
-
-        window.parent.postMessage({type: "totalQforflower", data: totalQlength},"*");
+        window.addEventListener('message', (event) => {  //listens for quiz data request, answers with totaQlength
+                if(event.data.type == "totaQreq"){
+                    iframe.contentWindow.postMessage({type: "totalQforflower", data: totalQlength},"*");
+                }
+                else{
+                    return
+                }
+            })
+        
         progressbar()
         console.log("total amount of qustions:", totalQlength);
+        
         console.log("answerarchive",answerarchive);
         
-        const iframe = document.getElementById('pagedisplay');
+        
         iframe.addEventListener('load', showFunFact); // nytt fun fact varje gång en sida laddas i iframen
-
+        
 
         window.addEventListener('message', (event) => {  //listens for quiz data request, answers with the quiz list that includes right pagename
                 if(event.data.type == "quizdatarequest"){
